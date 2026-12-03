@@ -1,0 +1,14 @@
+# Uso de herramientas de IA (G04)
+
+| Integrante | Herramienta | Uso | Parte afectada | Verificación realizada |
+|---|---|---|---|---|
+| Abraham | Claude (Anthropic) | Revisión del plan de los días 0 a 7, código y pruebas de los láseres fijos | `plate.py`, `aiming.py`, `impact.py`, `tolerances.py`, `output.py`, `tests/test_plate.py`, `tests/test_aiming.py`, `tests/test_impact.py`, `tests/test_tolerances.py` | Despeje de pan y tilt en papel; H001 a mano (pan −1.72°, tilt 2.29°, igual que la muestra del contrato); 11 pruebas; `validate_contract.py file`: APROBADO |
+| Abraham | Claude (Anthropic) | Redacción de la bitácora y de la parte del capítulo | `docs/bitacora.md` (sección 1), `docs/capitulo_G04.md` | Cifras comparadas con `out/proj_sim_fixed.json` |
+| Gabriel | Claude (Anthropic) | Explicación de conceptos: simulación de rayos, marcos F y D, regla del espejo, intersección con la roca | Comprensión del módulo (sin archivo propio) | Cálculo manual de H001 (tan(1,718°) × 5000 ≈ 150 mm); comprobación con scripts sobre el `.ply` (5000 rayos y validación cruzada de la interpolación) |
+| Gabriel | Claude (Anthropic) | Generación de código del simulador, las pruebas y la figura | `galvo.py`, `paso2_angulos.py`, `paso3_disparo.py`, `tests/test_galvo.py`, `pytest.ini`, `figures/fig03_refresco.py`, `configs/params_G04.json` | pytest 11/11; `validate_contract.py file` y `figure`: APROBADO; caso σ = 0 → 0 mm; dos corridas con semilla 42 idénticas |
+| Gabriel | Claude (Anthropic) | Revisión de fuentes y corrección de citas | `docs/fuentes.md` | Cada dato abierto y confirmado en la fuente original (capturas del datasheet, resúmenes y lectura del white paper) |
+| Gabriel | Claude (Anthropic) | Redacción de borradores de texto | `docs/bitacora_galvo.md`, `docs/capitulo_galvo_borrador.md` | Revisado por Gabriel contra los resultados y archivos reales; conteo de palabras con la regla del validador |
+| Gabriel | Perplexity | Búsqueda de fuentes | `docs/fuentes.md` | Se abrió cada fuente; se corrigieron autor (Mańkowska et al., 2021), año (Miller et al., 2023), ubicación en el white paper (pp. 6–7) y modelos de la tabla de Cambridge 62xxH |
+| Marco | [completar por Marco] | [completar] | `out/proj_sim_doe.json`, figura del DOE | [completar] |
+| David | [completar por David] | [completar] | `perspectiva.py`, `tests/test_perspectiva.py`, `docs/matriz_decision.csv` | [completar] |
+| Grupo (integración) | Claude (Anthropic) | Unificación del módulo: reconstrucción de `doe.py` desde el módulo base G04, integración del galvo con la superficie común, normal local en `perspectiva.py`, `matriz.py`, `figuras.py`, `run.py`, pruebas nuevas y armado del capítulo | Todo el módulo v0.3.0 | `pytest -q`: 33 aprobadas; `validate_contract.py` sobre los tres JSON, las cinco figuras, el capítulo y el ZIP: APROBADO; RMSE del DOE comparado con la entrega de Marco (26.08 frente a 26.57 mm) |

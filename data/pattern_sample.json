@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "pattern_id": "PAT_SAMPLE_0001",
+  "frame": "F",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "generator": {
+    "model": "sample_manual",
+    "version": "0.0.0",
+    "equation_source": "MUESTRA SINTÉTICA: no es un diseño de voladura",
+    "equation_status": "no_aplica"
+  },
+  "section": {
+    "type": "rectangular",
+    "width_mm": 3500,
+    "height_mm": 3500
+  },
+  "holes": [
+    {
+      "id": "H001",
+      "role": "arranque",
+      "x_mm": -150,
+      "y_mm": 0,
+      "z_mm": 1700,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H002",
+      "role": "arranque",
+      "x_mm": 150,
+      "y_mm": 0,
+      "z_mm": 1700,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H003",
+      "role": "arranque",
+      "x_mm": -150,
+      "y_mm": 0,
+      "z_mm": 1400,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H004",
+      "role": "arranque",
+      "x_mm": 150,
+      "y_mm": 0,
+      "z_mm": 1400,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H005",
+      "role": "ayuda",
+      "x_mm": -700,
+      "y_mm": 0,
+      "z_mm": 1700,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H006",
+      "role": "ayuda",
+      "x_mm": 700,
+      "y_mm": 0,
+      "z_mm": 1700,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H007",
+      "role": "ayuda",
+      "x_mm": -700,
+      "y_mm": 0,
+      "z_mm": 1100,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H008",
+      "role": "ayuda",
+      "x_mm": 700,
+      "y_mm": 0,
+      "z_mm": 1100,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H009",
+      "role": "ayuda",
+      "x_mm": -700,
+      "y_mm": 0,
+      "z_mm": 2300,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H010",
+      "role": "ayuda",
+      "x_mm": 700,
+      "y_mm": 0,
+      "z_mm": 2300,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H011",
+      "role": "cuadrador",
+      "x_mm": -1500,
+      "y_mm": 0,
+      "z_mm": 1000,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H012",
+      "role": "cuadrador",
+      "x_mm": 1500,
+      "y_mm": 0,
+      "z_mm": 1000,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H013",
+      "role": "cuadrador",
+      "x_mm": -1500,
+      "y_mm": 0,
+      "z_mm": 2000,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H014",
+      "role": "cuadrador",
+      "x_mm": 1500,
+      "y_mm": 0,
+      "z_mm": 2000,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H015",
+      "role": "alza",
+      "x_mm": -900,
+      "y_mm": 0,
+      "z_mm": 3100,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H016",
+      "role": "alza",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 3100,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H017",
+      "role": "alza",
+      "x_mm": 900,
+      "y_mm": 0,
+      "z_mm": 3100,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H018",
+      "role": "arrastre",
+      "x_mm": -1200,
+      "y_mm": 0,
+      "z_mm": 200,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H019",
+      "role": "arrastre",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 200,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H020",
+      "role": "arrastre",
+      "x_mm": 1200,
+      "y_mm": 0,
+      "z_mm": 200,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H021",
+      "role": "corona",
+      "x_mm": -1400,
+      "y_mm": 0,
+      "z_mm": 2800,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H022",
+      "role": "corona",
+      "x_mm": 1400,
+      "y_mm": 0,
+      "z_mm": 2800,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    }
+  ]
+}

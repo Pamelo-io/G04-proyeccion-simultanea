@@ -1,0 +1,77 @@
+{
+  "metrics": {
+    "fixed_lasers": {
+      "rmse_mm": 9.045049283869991,
+      "representation_rmse_mm": null,
+      "refresh_hz": null,
+      "power_mean_mw": 1.0,
+      "power_fault_mw": 1.0,
+      "uniformity_min_max": 0.9175595179317971,
+      "incidence_max_deg": 23.455825727070568,
+      "spot_mean_mm": 7.174324832113516,
+      "spot_elongated_max_mm": 8.02054258884872,
+      "hole_radius_mm": 22.5
+    },
+    "doe": {
+      "rmse_mm": 26.08245498187092,
+      "representation_rmse_mm": 25.55863979486548,
+      "refresh_hz": null,
+      "power_mean_mw": 0.00584,
+      "power_fault_mw": 5.0,
+      "uniformity_min_max": 0.9184128344814556,
+      "incidence_max_deg": 23.333037082950813,
+      "spot_mean_mm": 7.174671230900142,
+      "spot_elongated_max_mm": 8.008568677669029,
+      "hole_radius_mm": 22.5
+    },
+    "galvo": {
+      "rmse_mm": 7.35,
+      "representation_rmse_mm": null,
+      "refresh_hz": 33.67003367003367,
+      "power_mean_mw": 0.03367003367003367,
+      "power_fault_mw": 1.0,
+      "uniformity_min_max": 0.9174775358168283,
+      "incidence_max_deg": 23.464469788995196,
+      "spot_mean_mm": 7.174431690362198,
+      "spot_elongated_max_mm": 8.021496145728507,
+      "hole_radius_mm": 22.5
+    }
+  },
+  "scores": {
+    "fixed_lasers": {
+      "exactitud": 3.39,
+      "flexibilidad": 1.0,
+      "complejidad": 1.0,
+      "tiempo": 5.0,
+      "visibilidad": 4.67,
+      "seguridad_laser": 5.0,
+      "total": 3.35
+    },
+    "doe": {
+      "exactitud": 1.0,
+      "flexibilidad": 1.0,
+      "complejidad": 4.64,
+      "tiempo": 5.0,
+      "visibilidad": 1.02,
+      "seguridad_laser": 1.0,
+      "total": 2.15
+    },
+    "galvo": {
+      "exactitud": 3.69,
+      "flexibilidad": 5.0,
+      "complejidad": 3.64,
+      "tiempo": 2.5,
+      "visibilidad": 1.12,
+      "seguridad_laser": 5.0,
+      "total": 3.51
+    }
+  },
+  "weights": {
+    "exactitud": 0.25,
+    "flexibilidad": 0.15,
+    "complejidad": 0.15,
+    "tiempo": 0.15,
+    "visibilidad": 0.15,
+    "seguridad_laser": 0.15
+  }
+}

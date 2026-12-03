@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "face_id": "FACE_SAMPLE_0001",
+  "frame": "F",
+  "units": "mm",
+  "source": "synthetic",
+  "scanner": "none",
+  "noise_sigma_mm": 2.0,
+  "relief_amplitude_mm": 15,
+  "n_points": 3000,
+  "note": "MUESTRA SINTÉTICA"
+}

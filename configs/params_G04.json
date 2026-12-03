@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "module": "G04",
+  "status": "SUPUESTOS INICIALES, NO SON MEDICIONES. Los valores con fuente 'supuesto' deben sustituirse por datasheet o medición y citarse en docs/fuentes.md.",
+  "common": {
+    "fabrication_seed": {
+      "value": 2026,
+      "source": "decisión de implementación (Abraham, día 6): semilla fija del generador de fabricación, separada de --seed"
+    },
+    "target": {
+      "value": "pattern",
+      "source": "decisión del grupo: el objetivo de cada taladro es su posición en pattern.json (y = 0), igual que projection_result_sample.json del contrato"
+    },
+    "surface": {
+      "value": "ply_media_k_vecinos",
+      "source": "impact.py (Abraham, día 5): profundidad media de los k vecinos en (x, z), iterada hasta 0.01 mm. Las tres arquitecturas usan la misma función"
+    },
+    "surface_k_neighbors": {
+      "value": 8,
+      "source": "decisión de implementación (Abraham, día 5): promedia el ruido de 2 mm de face_meta_sample.json"
+    },
+    "beam_divergence_mrad": {
+      "value": 1.0,
+      "source": "supuesto (error_budget_inputs.json, beam_divergence_mrad)"
+    },
+    "beam_d0_mm": {
+      "value": 2.0,
+      "source": "supuesto: diámetro de salida típico de un módulo láser colimado"
+    },
+    "wavelength_nm": {
+      "value": 532.0,
+      "source": "supuesto: láser verde de 532 nm, longitud de onda de diseño de DOE comerciales (Edmund Optics, s. f.-b)"
+    },
+    "class2_limit_mw": {
+      "value": 1.0,
+      "source": "límite de Clase 2 para CW visible (IEC 60825-1:2014; Schulmeister, 2017)"
+    },
+    "flicker_threshold_hz": {
+      "value": 90.0,
+      "source": "extremo superior del umbral de parpadeo con luz uniforme, 50-90 Hz (Mańkowska et al., 2021)"
+    }
+  },
+  "fixed_lasers": {
+    "mount_sigma_deg": {
+      "value": 0.05,
+      "source": "supuesto (error_budget_inputs.json, mount_tilt_error_deg). Copia de tolerances.ANGLE_SIGMA_DEG; una prueba verifica que coincidan"
+    },
+    "origin_sigma_mm": {
+      "value": 0.5,
+      "source": "supuesto propio (Abraham). Copia de tolerances.POSITION_SIGMA_MM"
+    },
+    "plate_pitch_mm": {
+      "value": 30.0,
+      "source": "supuesto (Abraham, día 2). Copia de plate.PITCH_MM"
+    },
+    "power_per_beam_mw": {
+      "value": 1.0,
+      "source": "valor de diseño supuesto en el límite de Clase 2 (IEC 60825-1:2014)"
+    }
+  },
+  "doe": {
+    "period_um": {
+      "value": 17.7,
+      "source": "supuesto de diseño (Marco): periodo fijo de fábrica que da 1.72 grados entre órdenes (unos 150 mm a 5 m) con 532 nm; la escala fina la da un zoom afocal"
+    },
+    "max_order": {
+      "value": 12,
+      "source": "supuesto de diseño (Marco): órdenes -12..12 por eje, 625 puntos"
+    },
+    "scale_min": {
+      "value": 0.8,
+      "source": "supuesto: rango del zoom afocal"
+    },
+    "scale_max": {
+      "value": 1.25,
+      "source": "supuesto: rango del zoom afocal"
+    },
+    "efficiency": {
+      "value": 0.73,
+      "source": "eficiencia global 73 % de un DOE 9x9 a 532 nm (Edmund Optics, s. f.-b)"
+    },
+    "uniformity_contrast": {
+      "value": 0.13,
+      "source": "uniformidad < 13 % de un DOE 9x9 a 532 nm (Edmund Optics, s. f.-b)"
+    },
+    "order_angle_sigma_mrad": {
+      "value": 0.03,
+      "source": "error del ángulo de separación < 0.03 mrad (HOLO/OR, 2025)"
+    },
+    "pointing_sigma_deg": {
+      "value": 0.05,
+      "source": "supuesto: tolerancia de apuntamiento del proyector, igual al montaje de los láseres fijos"
+    },
+    "roll_sigma_deg": {
+      "value": 0.05,
+      "source": "supuesto: tolerancia de giro del DOE sobre su eje"
+    },
+    "input_power_mw": {
+      "value": 5.0,
+      "source": "supuesto: láser de entrada de 5 mW (límite de Clase 3R, Schulmeister, 2017)"
+    }
+  },
+  "galvo": {
+    "quasi_simultaneous": true,
+    "sigma_espejo_deg": {
+      "value": 0.01,
+      "source": "supuesto",
+      "note": "error angular de cada espejo (1 sigma, normal); en el rayo se duplica (Hecht, 2017). Pendiente: contrastar con la repetibilidad del datasheet"
+    },
+    "t_dwell_s": {
+      "value": 0.001,
+      "source": "supuesto",
+      "note": "tiempo que el rayo permanece en cada punto; mayor que el asentamiento de 100-350 us para salto pequeño (Cambridge Technology 62xxH)"
+    },
+    "t_salto_s": {
+      "value": 0.00035,
+      "source": "Cambridge Technology (s. f.), respuesta a salto pequeño del 6240H (350 us), el caso más lento de la tabla",
+      "note": "tiempo de salto entre taladros; con N = 22 el refresco es f = 1/(N (t_dwell + t_salto)) = 33.7 Hz"
+    },
+    "potencia_mw": {
+      "value": 1.0,
+      "source": "supuesto: haz de Clase 2; el escáner se clasifica como haz estacionario (Schulmeister, 2025)"
+    },
+    "rango_mecanico_requerido_deg": {
+      "value": 8.87,
+      "source": "calculado (paso2_angulos.py, malla de muestra)",
+      "note": "giro mecánico máximo de los espejos para los 22 taladros; el datasheet Cambridge Technology 62xxH indica 40 grados de barrido máximo"
+    },
+    "superficie": {
+      "value": "ply_media_k_vecinos",
+      "source": "impact.intersect_surface, la misma función de las tres arquitecturas (antes: plano y = 0 provisional)"
+    }
+  }
+}
