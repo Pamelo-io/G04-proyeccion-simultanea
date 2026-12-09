@@ -5,10 +5,10 @@ import csv
 import pytest
 from jsonschema import Draft202012Validator
 
-import plate
-import tolerances
-from contrato import OUT, ROOT, SCHEMAS, load_params, read_json
-from run import ARCHS, load_inputs, simulate
+from g04_simul import plate
+from g04_simul import tolerances
+from g04_simul.contrato import OUT, ROOT, SCHEMAS, load_params, read_json
+from g04_simul.run import ARCHS, load_inputs, simulate
 
 PARAMS = load_params()
 
@@ -33,8 +33,9 @@ def test_tres_salidas_cumplen_el_esquema(results):
     for arch, r in results.items():
         assert list(v.iter_errors(r)) == [], arch
         assert r["architecture"] == "simultaneous"
-        assert [p["hole_id"] for p in r["points"]] == [p["hole_id"] for p in
-                                                        results["fixed_lasers"]["points"]]
+        assert [p["hole_id"] for p in r["points"]] == [
+            p["hole_id"] for p in results["fixed_lasers"]["points"]
+        ]
 
 
 def test_mismo_objetivo_en_las_tres(results):

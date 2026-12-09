@@ -25,7 +25,7 @@
       "time_s": 0.0,
       "order_m": -1,
       "order_n": 2,
-      "representation_error_mm": 8.979162125668521
+      "representation_error_mm": 7.601003554873401
     },
     {
       "hole_id": "H002",
@@ -45,7 +45,7 @@
       "time_s": 0.0,
       "order_m": 1,
       "order_n": 2,
-      "representation_error_mm": 8.561675279679624
+      "representation_error_mm": 7.6013219065822355
     },
     {
       "hole_id": "H003",
@@ -65,7 +65,7 @@
       "time_s": 0.0,
       "order_m": -1,
       "order_n": 0,
-      "representation_error_mm": 16.862719032352924
+      "representation_error_mm": 16.170821016731132
     },
     {
       "hole_id": "H004",
@@ -85,7 +85,7 @@
       "time_s": 0.0,
       "order_m": 1,
       "order_n": 0,
-      "representation_error_mm": 16.925906401886255
+      "representation_error_mm": 16.17098905123967
     },
     {
       "hole_id": "H005",
@@ -105,7 +105,7 @@
       "time_s": 0.0,
       "order_m": -5,
       "order_n": 2,
-      "representation_error_mm": 25.63460386626304
+      "representation_error_mm": 20.23466453345706
     },
     {
       "hole_id": "H006",
@@ -125,7 +125,7 @@
       "time_s": 0.0,
       "order_m": 5,
       "order_n": 2,
-      "representation_error_mm": 23.14628759536597
+      "representation_error_mm": 20.23391684162952
     },
     {
       "hole_id": "H007",
@@ -145,7 +145,7 @@
       "time_s": 0.0,
       "order_m": -5,
       "order_n": -2,
-      "representation_error_mm": 35.05091334216349
+      "representation_error_mm": 33.43630642660301
     },
     {
       "hole_id": "H008",
@@ -165,7 +165,7 @@
       "time_s": 0.0,
       "order_m": 5,
       "order_n": -2,
-      "representation_error_mm": 34.039123383443474
+      "representation_error_mm": 33.43037643337112
     },
     {
       "hole_id": "H009",
@@ -185,7 +185,7 @@
       "time_s": 0.0,
       "order_m": -5,
       "order_n": 6,
-      "representation_error_mm": 31.497400604716578
+      "representation_error_mm": 31.256231756827553
     },
     {
       "hole_id": "H010",
@@ -205,7 +205,7 @@
       "time_s": 0.0,
       "order_m": 5,
       "order_n": 6,
-      "representation_error_mm": 31.16468375359815
+      "representation_error_mm": 31.2609978997439
     },
     {
       "hole_id": "H011",
@@ -225,7 +225,7 @@
       "time_s": 0.0,
       "order_m": -10,
       "order_n": -3,
-      "representation_error_mm": 35.81123987506262
+      "representation_error_mm": 36.01594123501733
     },
     {
       "hole_id": "H012",
@@ -245,7 +245,7 @@
       "time_s": 0.0,
       "order_m": 10,
       "order_n": -3,
-      "representation_error_mm": 36.551932940870344
+      "representation_error_mm": 36.02522311497925
     },
     {
       "hole_id": "H013",
@@ -265,7 +265,7 @@
       "time_s": 0.0,
       "order_m": -10,
       "order_n": 4,
-      "representation_error_mm": 14.964388603779847
+      "representation_error_mm": 14.528856573679121
     },
     {
       "hole_id": "H014",
@@ -285,7 +285,7 @@
       "time_s": 0.0,
       "order_m": 10,
       "order_n": 4,
-      "representation_error_mm": 16.047681322931552
+      "representation_error_mm": 14.51945675438811
     },
     {
       "hole_id": "H015",
@@ -305,7 +305,7 @@
       "time_s": 0.0,
       "order_m": -6,
       "order_n": 11,
-      "representation_error_mm": 21.10501122631984
+      "representation_error_mm": 17.178250590995923
     },
     {
       "hole_id": "H016",
@@ -325,7 +325,7 @@
       "time_s": 0.0,
       "order_m": 0,
       "order_n": 11,
-      "representation_error_mm": 36.32670547190279
+      "representation_error_mm": 36.77450809284765
     },
     {
       "hole_id": "H017",
@@ -345,7 +345,7 @@
       "time_s": 0.0,
       "order_m": 6,
       "order_n": 11,
-      "representation_error_mm": 21.150887561653395
+      "representation_error_mm": 17.188234753886206
     },
     {
       "hole_id": "H018",
@@ -365,7 +365,7 @@
       "time_s": 0.0,
       "order_m": -8,
       "order_n": -8,
-      "representation_error_mm": 15.018571600859637
+      "representation_error_mm": 15.310559719170872
     },
     {
       "hole_id": "H019",
@@ -385,7 +385,7 @@
       "time_s": 0.0,
       "order_m": 0,
       "order_n": -8,
-      "representation_error_mm": 36.739599541468344
+      "representation_error_mm": 36.83272624060243
     },
     {
       "hole_id": "H020",
@@ -405,7 +405,7 @@
       "time_s": 0.0,
       "order_m": 8,
       "order_n": -8,
-      "representation_error_mm": 15.841740629402787
+      "representation_error_mm": 15.301461710866239
     },
     {
       "hole_id": "H021",
@@ -425,7 +425,7 @@
       "time_s": 0.0,
       "order_m": -9,
       "order_n": 9,
-      "representation_error_mm": 20.64687585886436
+      "representation_error_mm": 21.738049367683082
     },
     {
       "hole_id": "H022",
@@ -445,7 +445,7 @@
       "time_s": 0.0,
       "order_m": 9,
       "order_n": 9,
-      "representation_error_mm": 23.19909130507866
+      "representation_error_mm": 21.734358709238535
     }
   ],
   "summary": {
@@ -453,8 +453,8 @@
     "rmse_mm": 26.08245498187092,
     "max_mm": 40.88721054924278,
     "p95_mm": 40.202884394511685,
-    "representation_rmse_mm": 25.55863979486548,
-    "representation_max_mm": 36.739599541468344,
+    "representation_rmse_mm": 24.65863798720056,
+    "representation_max_mm": 36.83272624060243,
     "fit_roll_deg": 0.00017976086711444074,
     "fit_scale": 0.9464895551520677,
     "fit_pan0_deg": -1.1504069387205463e-05,

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from contrato import PACKAGE  # noqa: F401  (agrega el paquete del contrato al path)
+from g04_simul.contrato import PACKAGE  # noqa: F401  (agrega el paquete del contrato al path)
 from drillproj_common.frames import pan_tilt_from_direction  # noqa: E402
 
 

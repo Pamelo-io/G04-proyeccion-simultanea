@@ -5,9 +5,15 @@ import copy
 import numpy as np
 import pytest
 
-from contrato import DATA, load_params, read_json
-from doe import first_order_angle_deg, order_directions, simulate_doe, transform_grid
-from impact import read_ply
+from g04_simul.contrato import DATA, load_params, read_json
+from g04_simul.doe import (
+    first_order_angle_deg,
+    make_test_grid,
+    order_directions,
+    simulate_doe,
+    transform_grid,
+)
+from g04_simul.impact import read_ply
 
 PARAMS = load_params()
 PATTERN = read_json(DATA / "pattern_sample.json")
@@ -52,10 +58,25 @@ def test_misma_semilla_mismo_resultado(res):
     assert simulate_doe(PATTERN, POSE, CLOUD, PARAMS, seed=42) == res
 
 
-def test_sin_tolerancias_error_igual_a_representacion():
+def _sin_tolerancias():
     p = copy.deepcopy(PARAMS)
     for k in ("pointing_sigma_deg", "roll_sigma_deg", "order_angle_sigma_mrad"):
         p["doe"][k]["value"] = 0.0
-    r = simulate_doe(PATTERN, POSE, CLOUD, p, seed=1)
+    return p
+
+
+def test_sin_tolerancias_frente_plano_error_igual_a_representacion():
+    xs, zs = np.meshgrid(np.linspace(-2500, 2500, 51), np.linspace(-500, 4000, 46))
+    plano = np.column_stack([xs.ravel(), np.zeros(xs.size), zs.ravel()])
+    r = simulate_doe(PATTERN, POSE, plano, _sin_tolerancias(), seed=1)
     for q in r["points"]:
         assert abs(q["error_3d_mm"] - q["representation_error_mm"]) < 1e-9
+
+
+def test_malla_de_prueba_alineada_se_representa():
+    """Respuesta a la ficha: una rejilla fija reproduce una malla alineada con ella (error casi
+    nulo), pero no la malla de muestra (más de 10 mm de RMSE)."""
+    grid = make_test_grid(PARAMS, POSE)
+    r = simulate_doe(grid, POSE, CLOUD, _sin_tolerancias(), seed=1)
+    assert len(grid["holes"]) == 20
+    assert r["summary"]["representation_rmse_mm"] < 0.5

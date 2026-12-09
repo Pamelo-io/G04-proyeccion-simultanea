@@ -1,10 +1,14 @@
 """Figuras del capítulo (1800 × 1000 px: 9 × 5 pulgadas a 200 dpi, sin bbox_inches="tight").
 
-fig01 error por taladro de las tres arquitecturas (David)
-fig02 error del DOE: representación y 3D por taladro, y barrido de órdenes (Marco)
+Numeración de la ficha G04 (fig01 a fig04) más dos figuras de David:
+fig01 esquema de las tres arquitecturas
+fig02 error de representación del DOE y barrido de órdenes (Marco)
 fig03 refresco del galvo contra N, con el tiempo de salto (Gabriel)
-fig04 perspectiva: incidencia y mancha alargada por taladro (David)
-fig05 matriz de decisión (David)
+fig04 comparación del error por taladro de las tres arquitecturas
+fig05 perspectiva: mancha alargada y uniformidad contra la incidencia (David)
+fig06 matriz de decisión (David)
+
+Texto de al menos 16 px: a 200 dpi, 6 pt son 16.7 px.
 
 Paleta Okabe-Ito (Okabe e Ito, 2008). Requiere out/ generado (python run.py all).
 """
@@ -17,9 +21,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+
+plt.rcParams.update({"font.size": 8, "font.family": "sans-serif", "savefig.facecolor": "white"})
 import numpy as np  # noqa: E402
 
-from contrato import OUT, ROOT, load_params, read_json  # noqa: E402
+from g04_simul.contrato import OUT, ROOT, load_params, read_json  # noqa: E402
 
 FIG = ROOT / "figures"
 COLORS = {"fixed_lasers": "#0072B2", "doe": "#E69F00", "galvo": "#009E73"}
@@ -40,7 +46,7 @@ def _save(fig, name: str):
     print("figures/" + name)
 
 
-def fig01(results):
+def fig04(results):
     fig, ax = _new()
     ids = [p["hole_id"] for p in results["fixed_lasers"]["points"]]
     x = np.arange(len(ids))
@@ -55,7 +61,49 @@ def fig01(results):
     ax.set_title("Error de proyección por taladro (muestras del contrato)")
     ax.legend(fontsize=8)
     ax.grid(axis="y", alpha=0.3)
-    _save(fig, "G04_fig01_error_por_taladro.png")
+    _save(fig, "G04_fig04_comparacion_error.png")
+
+
+def fig01():
+    """Esquema de perfil (plano y-z) de las tres arquitecturas frente a una roca con relieve."""
+    fig, axes = _new(3)
+    y_dev, z_dev, y_rock = -5000.0, 1500.0, 0.0
+    targets = np.linspace(300, 3000, 7)
+    zz = np.linspace(0, 3500, 200)
+    relief = 15 * np.sin(zz / 300.0)
+    titles = [
+        "Láseres fijos: un haz por taladro",
+        "DOE: una rejilla fija de órdenes",
+        "Galvo: un haz que recorre los taladros",
+    ]
+    for k, ax in enumerate(axes):
+        ax.fill_betweenx(zz, y_rock + relief * 8, 400, color="#BBBBBB")
+        ax.plot(y_rock + relief * 8, zz, color="black", lw=1)
+        if k == 0:
+            for t, z0 in zip(targets, np.linspace(z_dev - 90, z_dev + 90, len(targets))):
+                ax.plot([y_dev, y_rock], [z0, t], color="#0072B2", lw=0.9)
+            ax.add_patch(plt.Rectangle((y_dev - 250, z_dev - 120), 250, 240, color="#0072B2"))
+        elif k == 1:
+            orders = np.linspace(150, 3150, 11)
+            for t in orders:
+                ax.plot([y_dev, y_rock], [z_dev, t], color="#E69F00", lw=0.8)
+            ax.add_patch(plt.Rectangle((y_dev - 250, z_dev - 60), 250, 120, color="#E69F00"))
+        else:
+            for i, t in enumerate(targets):
+                ax.plot([y_dev, y_rock], [z_dev, t], color="#009E73",
+                        lw=1.6 if i == 3 else 0.6, ls="-" if i == 3 else ":")  # fmt: skip
+            ax.add_patch(plt.Rectangle((y_dev - 150, z_dev - 60), 150, 120, color="#009E73"))
+        ax.plot(np.zeros_like(targets) + y_rock, targets, "o", color="#D55E00", ms=3)
+        ax.set_xlim(-5600, 600)
+        ax.set_xticks([-5000, -2500, 0])
+        ax.set_ylim(0, 3500)
+        ax.set_title(titles[k], fontsize=7)
+        ax.set_xlabel("y (hacia la roca) [mm]")
+        ax.grid(alpha=0.2)
+    axes[0].set_ylabel("z [mm]")
+    axes[1].text(-5500, 3300, "los taladros caen entre órdenes", fontsize=6)
+    axes[2].text(-5500, 3300, "punteado: posiciones siguientes", fontsize=6)
+    _save(fig, "G04_fig01_esquema_arquitecturas.png")
 
 
 def fig02(results):
@@ -64,7 +112,9 @@ def fig02(results):
     x = np.arange(len(pts))
     a1.bar(x - 0.2, [p["representation_error_mm"] for p in pts], 0.4, color="#E69F00",
            label="representación (sin tolerancias)")  # fmt: skip
-    a1.bar(x + 0.2, [p["error_3d_mm"] for p in pts], 0.4, color="#D55E00", label="3D (con tolerancias)")
+    a1.bar(
+        x + 0.2, [p["error_3d_mm"] for p in pts], 0.4, color="#D55E00", label="3D (con tolerancias)"
+    )
     a1.set_xticks(x, [p["hole_id"] for p in pts], rotation=90, fontsize=6)
     a1.set_ylabel("Error [mm]")
     a1.set_title("DOE, M = 12 (625 órdenes)", fontsize=10)
@@ -106,10 +156,10 @@ def fig03(params):
     _save(fig, "G04_fig03_refresco_vs_n.png")
 
 
-def fig04(results, decision):
+def fig05(results, decision):
     from drillproj_common.frames import T_from_list
-    from impact import read_ply
-    from perspectiva import evaluate_result
+    from g04_simul.impact import read_ply
+    from g04_simul.perspectiva import evaluate_result
 
     params = load_params()["common"]
     pose = read_json(ROOT / "data" / "device_pose_sample.json")
@@ -134,10 +184,10 @@ def fig04(results, decision):
     for a in (a1, a2):
         a.grid(alpha=0.3)
         a.legend(fontsize=7)
-    _save(fig, "G04_fig04_perspectiva.png")
+    _save(fig, "G04_fig05_perspectiva.png")
 
 
-def fig05(decision):
+def fig06(decision):
     s = decision["scores"]
     crit = [k for k in decision["weights"]]
     fig, ax = _new()
@@ -152,17 +202,18 @@ def fig05(decision):
     ax.set_title("Matriz de decisión calculada con la simulación", fontsize=10)
     ax.legend(fontsize=8)
     ax.grid(axis="y", alpha=0.3)
-    _save(fig, "G04_fig05_matriz_decision.png")
+    _save(fig, "G04_fig06_matriz_decision.png")
 
 
 def main():
     results = {a: read_json(OUT / f) for a, f in FILES.items()}
     decision = read_json(OUT / "decision_G04.json")
-    fig01(results)
+    fig01()
     fig02(results)
     fig03(load_params())
-    fig04(results, decision)
-    fig05(decision)
+    fig04(results)
+    fig05(results, decision)
+    fig06(decision)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@
     },
     "doe": {
       "rmse_mm": 26.08245498187092,
-      "representation_rmse_mm": 25.55863979486548,
+      "representation_rmse_mm": 24.65863798720056,
       "refresh_hz": null,
       "power_mean_mw": 0.00584,
       "power_fault_mw": 5.0,

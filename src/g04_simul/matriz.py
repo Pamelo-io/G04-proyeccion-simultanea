@@ -25,11 +25,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from contrato import OUT, ROOT, load_params, read_json, write_json
+from g04_simul.contrato import OUT, ROOT, load_params, read_json, write_json
 from drillproj_common.frames import T_from_list
-from galvo import periodo_refresco_s
-from impact import read_ply
-from perspectiva import evaluate_result
+from g04_simul.galvo import periodo_refresco_s
+from g04_simul.impact import read_ply
+from g04_simul.perspectiva import evaluate_result
 
 WEIGHTS = {"exactitud": 0.25, "flexibilidad": 0.15, "complejidad": 0.15, "tiempo": 0.15,
            "visibilidad": 0.15, "seguridad_laser": 0.15}  # fmt: skip

@@ -7,8 +7,9 @@ figura pero no el código. Mismo modelo que su bitácora (días 5 a 7):
    del orden (m, n) son α = m·s y β = n·s con s = λ/Λ, y γ = √(1 − α² − β²).
 2. La rejilla es fija de fábrica. Se ajusta a la malla con cuatro grados de libertad: giro del
    DOE sobre su eje, escala de un zoom afocal (multiplica tan θ) y apuntamiento (pan0, tilt0).
-3. Cada taladro queda marcado por el orden más cercano. La distancia de ese orden al taladro,
-   sin tolerancias, es el error de representación.
+3. Cada taladro queda marcado por el orden más cercano. La distancia, en el plano del patrón,
+   entre el punto de ese orden y el taladro, sin tolerancias, es el error de representación.
+   Con una malla de prueba alineada con la rejilla (make_test_grid) ese error es casi nulo.
 4. Con tolerancias (apuntamiento y giro del proyector con --seed; error de cada orden con la
    semilla de fabricación) se corta cada haz con la superficie y se mide el error 3D.
 
@@ -20,11 +21,11 @@ from __future__ import annotations
 import numpy as np
 from scipy.optimize import minimize
 
-from contrato import OUT, PARAMS_REF, load_params, write_json
+from g04_simul.contrato import DATA, OUT, PARAMS_REF, load_params, write_json
 from drillproj_common.frames import (T_from_list, T_from_pos_yaw_pitch_roll, apply_T, invert_T,
                                      pan_tilt_from_direction, rot_y)  # fmt: skip
-from impact import intersect_surface
-from output import summarize
+from g04_simul.impact import intersect_plane_y, intersect_surface
+from g04_simul.output import summarize
 
 
 def pval(params: dict, name: str, section: str = "doe"):
@@ -93,7 +94,9 @@ def _coarse_starts(tgt: np.ndarray, sin_pitch: float, s_min: float, s_max: float
         c, s_ = np.cos(np.radians(roll)), np.sin(np.radians(roll))
         T = np.array([[c, s_], [-s_, c]]) @ (s * sin_pitch * tau)
         pan0 = np.degrees(np.arctan(T[0]))
-        starts.append(np.array([roll, s, pan0, np.degrees(np.arctan(T[1] * np.cos(np.radians(pan0))))]))
+        starts.append(
+            np.array([roll, s, pan0, np.degrees(np.arctan(T[1] * np.cos(np.radians(pan0))))])
+        )
     return starts
 
 
@@ -156,21 +159,24 @@ def simulate_doe(pattern: dict, pose: dict, cloud: np.ndarray, params: dict, see
     points, rep = [], []
     for i, h in enumerate(holes):
         hit = intersect_surface(origin_F, R @ real[j[i]], cloud)
-        hit_nom = intersect_surface(origin_F, R @ nominal[j[i]], cloud)
+        # representación: punto del orden nominal en el plano del patrón (sin relieve)
+        hit_nom = intersect_plane_y(origin_F, R @ nominal[j[i]], targets_F[i][1])
         rep.append(float(np.linalg.norm(hit_nom - targets_F[i])))
         pan, tilt = pan_tilt_from_direction(nominal[j[i]])
-        points.append({
-            "hole_id": h["id"],
-            "target_mm": targets_F[i].tolist(),
-            "projected_mm": hit.tolist(),
-            "error_3d_mm": float(np.linalg.norm(hit - targets_F[i])),
-            "pan_deg": pan,
-            "tilt_deg": tilt,
-            "time_s": 0.0,
-            "order_m": int(mn[j[i], 0]),
-            "order_n": int(mn[j[i], 1]),
-            "representation_error_mm": rep[-1],
-        })
+        points.append(
+            {
+                "hole_id": h["id"],
+                "target_mm": targets_F[i].tolist(),
+                "projected_mm": hit.tolist(),
+                "error_3d_mm": float(np.linalg.norm(hit - targets_F[i])),
+                "pan_deg": pan,
+                "tilt_deg": tilt,
+                "time_s": 0.0,
+                "order_m": int(mn[j[i], 0]),
+                "order_n": int(mn[j[i], 1]),
+                "representation_error_mm": rep[-1],
+            }
+        )
 
     n_orders = len(base)
     summary = summarize([p["error_3d_mm"] for p in points])
@@ -203,6 +209,36 @@ def simulate_doe(pattern: dict, pose: dict, cloud: np.ndarray, params: dict, see
     return result
 
 
+def make_test_grid(params: dict, pose: dict, orders_x=(-4, -2, 0, 2, 4),
+                   orders_z=(-3, -1, 1, 3)) -> dict:  # fmt: skip
+    """Malla de prueba alineada con la rejilla: cada taladro está donde cae un orden (m, n) del
+    DOE sin giro, escala 1 y sin apuntamiento, en el plano y = 0. Sirve para comprobar que el
+    ajuste recupera la rejilla y que el error de representación es casi nulo."""
+    lam = pval(params, "wavelength_nm", "common")
+    mn, base = order_directions(int(pval(params, "max_order")), lam, pval(params, "period_um"))
+    T_F_D = T_from_list(pose["T_F_D"])
+    holes = []
+    for m in orders_x:
+        for n in orders_z:
+            k = int(np.where((mn[:, 0] == m) & (mn[:, 1] == n))[0][0])
+            p = intersect_plane_y(T_F_D[:3, 3], T_F_D[:3, :3] @ base[k], 0.0)
+            holes.append({"id": f"H{len(holes) + 1:03d}", "role": "ayuda",
+                          "x_mm": round(float(p[0]), 3), "y_mm": 0.0,
+                          "z_mm": round(float(p[2]), 3), "azimuth_deg": 0.0,
+                          "inclination_deg": 0.0, "length_mm": 2400, "diameter_mm": 45})  # fmt: skip
+    return {
+        "schema_version": "1.0",
+        "pattern_id": "PAT_G04_TESTGRID_0001",
+        "frame": "F",
+        "units": {"length": "mm", "angle": "deg"},
+        "generator": {"model": "g04_doe_test_grid", "version": "1.0.0",
+                      "equation_source": "malla de prueba alineada con la rejilla del DOE",
+                      "equation_status": "no_aplica"},  # fmt: skip
+        "section": {"type": "rectangular", "width_mm": 3500, "height_mm": 3500},
+        "holes": holes,
+    }
+
+
 def sweep_orders(pattern, pose, cloud, params, orders=(5, 7, 10, 12, 15, 20), seed: int = 42):
     """Error del DOE contra el número de órdenes por eje. El periodo crece con M para que el
     campo cubierto sea el mismo (Λ = 17.7 µm · M / 12)."""
@@ -228,13 +264,20 @@ def write_sweep_csv(rows, path=OUT / "doe_error.csv"):
 
 
 if __name__ == "__main__":
-    from run import load_inputs
+    from g04_simul.run import load_inputs
 
     inputs = load_inputs()
     params = load_params()
     res = simulate_doe(*inputs[:3], params, 42, inputs[3])
     write_json(res, OUT / "proj_sim_doe.json")
     s = res["summary"]
-    print(f"proj_sim_doe.json: RMSE {s['rmse_mm']:.3f} mm | representación "
-          f"{s['representation_rmse_mm']:.3f} mm")
+    print(
+        f"proj_sim_doe.json: RMSE {s['rmse_mm']:.3f} mm | representación "
+        f"{s['representation_rmse_mm']:.3f} mm"
+    )
     print(write_sweep_csv(sweep_orders(*inputs[:3], params)))
+    grid = make_test_grid(params, inputs[1])
+    write_json(grid, DATA / "pattern_test_grid.json")
+    rt = simulate_doe(grid, inputs[1], inputs[2], params, 42, inputs[3])
+    write_json(rt, OUT / "proj_sim_doe_testgrid.json")
+    print(f"malla de prueba: representación {rt['summary']['representation_rmse_mm']:.3f} mm")

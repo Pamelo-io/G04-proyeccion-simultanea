@@ -3,3 +3,4 @@ __pycache__/
 .venv*/
 paquete_contrato_v1.0/
 *.zip
+out_demo/

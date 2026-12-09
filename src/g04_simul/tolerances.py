@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
-import aiming  # noqa: F401  (agrega el paquete del contrato al path)
+from g04_simul import aiming  # noqa: F401  (agrega el paquete del contrato al path)
 from drillproj_common.frames import direction_from_pan_tilt
 
 ANGLE_SIGMA_DEG = 0.05

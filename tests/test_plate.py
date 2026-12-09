@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from plate import N_LASERS, plate_points
+from g04_simul.plate import N_LASERS, plate_points
 
 
 def test_numero_de_puntos():

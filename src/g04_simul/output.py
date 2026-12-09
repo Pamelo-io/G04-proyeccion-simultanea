@@ -11,12 +11,12 @@ from __future__ import annotations
 
 import numpy as np
 
-from aiming import aim_pan_tilt
-from contrato import OUT, PARAMS_REF, write_json
+from g04_simul.aiming import aim_pan_tilt
+from g04_simul.contrato import OUT, PARAMS_REF, write_json
 from drillproj_common.frames import T_from_list, apply_T, invert_T
-from impact import intersect_surface
-from plate import plate_points
-from tolerances import FABRICATION_SEED, apply_errors, fabrication_errors
+from g04_simul.impact import intersect_surface
+from g04_simul.plate import plate_points
+from g04_simul.tolerances import FABRICATION_SEED, apply_errors, fabrication_errors
 
 
 def summarize(errors) -> dict:
@@ -75,7 +75,7 @@ def build_result(pattern: dict, pose: dict, cloud: np.ndarray, face_id: str | No
 
 
 if __name__ == "__main__":
-    from run import load_inputs
+    from g04_simul.run import load_inputs
 
     result = build_result(*load_inputs())
     out = write_json(result, OUT / "proj_sim_fixed.json")

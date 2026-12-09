@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 import pytest
 
-from perspectiva import (
+from g04_simul.perspectiva import (
     compute_incidence_angle_deg,
     compute_intensity_uniformity,
     compute_spot_diameter_mm,

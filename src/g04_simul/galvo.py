@@ -7,21 +7,29 @@ impact.intersect_surface, la misma función de los láseres fijos y del DOE; el 
 queda solo para el caso de prueba sin nube. El tiempo de llegada incluye el salto entre
 taladros: time_s = i·(t_dwell + t_salto).
 """
+
 import argparse
 from pathlib import Path
 import numpy as np
-from contrato import DATA, OUT, PARAMS_REF, load_params, write_json
-from impact import intersect_surface
-from drillproj_common.frames import (T_from_list, invert_T, apply_T,
-                                     pan_tilt_from_direction, direction_from_pan_tilt,
-                                     ray_plane_intersection)
+from g04_simul.contrato import DATA, OUT, PARAMS_REF, load_params, write_json
+from g04_simul.impact import intersect_surface
+from drillproj_common.frames import (
+    T_from_list,
+    invert_T,
+    apply_T,
+    pan_tilt_from_direction,
+    direction_from_pan_tilt,
+    ray_plane_intersection,
+)
+
 
 def donde_choca(origen_F, direccion_F, nube=None):
     """Dónde choca el rayo con la roca: superficie del .ply, o plano y = 0 si no hay nube."""
     if nube is not None:
         return intersect_surface(origen_F, direccion_F, nube)
-    return ray_plane_intersection(origen_F, direccion_F,
-                                  plane_point=[0, 0, 0], plane_normal=[0, 1, 0])
+    return ray_plane_intersection(
+        origen_F, direccion_F, plane_point=[0, 0, 0], plane_normal=[0, 1, 0]
+    )
 
 
 def periodo_refresco_s(n_puntos, params):
@@ -46,24 +54,26 @@ def simular_galvo(pattern, pose, params, seed, nube=None, face_id=None):
 
         # a) ángulo ideal → espejos (mitad)
         pan, tilt = pan_tilt_from_direction(apply_T(T_D_F, objetivo_F))
-        espejo_x = pan / 2 + rng.normal(0, sigma)      # b) error del espejo
+        espejo_x = pan / 2 + rng.normal(0, sigma)  # b) error del espejo
         espejo_y = tilt / 2 + rng.normal(0, sigma)
-        pan_real, tilt_real = 2 * espejo_x, 2 * espejo_y   # se duplica en el rayo
+        pan_real, tilt_real = 2 * espejo_x, 2 * espejo_y  # se duplica en el rayo
 
         # c) disparar y d) medir
         choque_F = donde_choca(origen_F, R_F_D @ direction_from_pan_tilt(pan_real, tilt_real), nube)
         error = float(np.linalg.norm(choque_F - objetivo_F))
         errores.append(error)
 
-        puntos.append({
-            "hole_id": h["id"],
-            "target_mm": [round(float(v), 3) for v in objetivo_F],
-            "projected_mm": [round(float(v), 3) for v in choque_F],
-            "error_3d_mm": round(error, 3),
-            "pan_deg": round(pan_real, 4),          # ángulo óptico real del rayo (eje X)
-            "tilt_deg": round(tilt_real, 4),        # ángulo óptico real del rayo (eje Y)
-            "time_s": round(i * paso_t, 6),         # momento en que el rayo llega a este punto
-        })
+        puntos.append(
+            {
+                "hole_id": h["id"],
+                "target_mm": [round(float(v), 3) for v in objetivo_F],
+                "projected_mm": [round(float(v), 3) for v in choque_F],
+                "error_3d_mm": round(error, 3),
+                "pan_deg": round(pan_real, 4),  # ángulo óptico real del rayo (eje X)
+                "tilt_deg": round(tilt_real, 4),  # ángulo óptico real del rayo (eje Y)
+                "time_s": round(i * paso_t, 6),  # momento en que el rayo llega a este punto
+            }
+        )
 
     e = np.array(errores)
     resultado = {
@@ -77,7 +87,7 @@ def simular_galvo(pattern, pose, params, seed, nube=None, face_id=None):
         "points": puntos,
         "summary": {
             "mae_mm": round(float(e.mean()), 3),
-            "rmse_mm": round(float(np.sqrt(np.mean(e ** 2))), 3),
+            "rmse_mm": round(float(np.sqrt(np.mean(e**2))), 3),
             "max_mm": round(float(e.max()), 3),
             "p95_mm": round(float(np.percentile(e, 95)), 3),
         },
@@ -88,7 +98,7 @@ def simular_galvo(pattern, pose, params, seed, nube=None, face_id=None):
 
 
 def main():
-    from run import load_inputs
+    from g04_simul.run import load_inputs
 
     ap = argparse.ArgumentParser(description="Simulador galvo G04")
     ap.add_argument("--pattern", default=DATA / "pattern_sample.json")
@@ -104,9 +114,13 @@ def main():
 
     s = resultado["summary"]
     print(f"Guardado en {salida}")
-    print(f"MAE {s['mae_mm']} mm | RMSE {s['rmse_mm']} mm | máx {s['max_mm']} mm | p95 {s['p95_mm']} mm")
-    print(f"Refresco con N = {len(pattern['holes'])}: "
-          f"{1 / periodo_refresco_s(len(pattern['holes']), load_params()):.1f} Hz")
+    print(
+        f"MAE {s['mae_mm']} mm | RMSE {s['rmse_mm']} mm | máx {s['max_mm']} mm | p95 {s['p95_mm']} mm"
+    )
+    print(
+        f"Refresco con N = {len(pattern['holes'])}: "
+        f"{1 / periodo_refresco_s(len(pattern['holes']), load_params()):.1f} Hz"
+    )
 
 
 if __name__ == "__main__":

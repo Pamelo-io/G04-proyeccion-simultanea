@@ -1,6 +1,6 @@
 # Bitácora del módulo G04 (Proyección simultánea)
 
-Una sección por integrante, con el texto que entregó cada uno. Al final está el registro de la integración del 2026-12-02.
+Una sección por integrante, con el texto que entregó cada uno. Al final está el registro de la integración (2026-12-02) y del cierre de la versión 1.0.0 (2026-12-09).
 
 | Integrante | Rol | Sección |
 |---|---|---|
@@ -179,3 +179,19 @@ Se buscaron fuentes con Perplexity y cada una se verificó en el original. Se co
 - Fuentes: se quitó la fuente 4 de David (Zhang et al., 2026), que estaba incompleta y trata de remoción de material, no de proyección. Se agregaron las fuentes del DOE y de los láseres fijos que usa `params_G04.json`.
 - Abraham: la fecha del día 7 decía 3-12-2026, que es posterior a hoy; se corrigió a 2-12-2026.
 - Verificación: `pytest -q` da 33 pruebas aprobadas; los tres JSON de `out/` y las cinco figuras pasan `validate_contract.py`.
+
+## 6. Avance del 2026-12-03
+
+- Presentación del avance con la versión 0.3.0. Repositorio en GitHub (Pamelo-io/G04-proyeccion-simultanea) y README con el resumen del proyecto y el estado de cada parte.
+
+## 7. Cierre de la versión 1.0.0 (2026-12-09, días 11 a 15 del plan)
+
+- Estructura del ZIP según la ficha: paquete `src/g04_simul/` con `python -m g04_simul run --arch ... --seed 42`, `pyproject.toml` y `pytest.ini` con `pythonpath = src`.
+- DOE: el error de representación se mide en el plano del patrón (distancia de cada taladro al punto de su orden), como pide la ficha. Malla de prueba de 20 taladros alineada con la rejilla (`data/pattern_test_grid.json`): error de representación 0.000 mm. Con la malla de muestra: 24.66 mm (Marco tenía 24.62 mm).
+- Figuras con la numeración de la ficha: fig01 esquema de las tres arquitecturas, fig02 error de representación del DOE, fig03 refresco, fig04 comparación de error; fig05 perspectiva y fig06 matriz. Seis figuras, el máximo permitido.
+- Tabla informativa de seguridad láser (`docs/seguridad_laser.md` y capítulo): solo límites citados en fuentes; las demás clases remiten a la norma.
+- Prueba de aceptación: dos corridas de la interfaz con la semilla 42 dan archivos idénticos en las tres arquitecturas.
+- Modo de demostración para el día 15: `python -m g04_simul demo --pattern P.json` corre las tres arquitecturas con el mismo patrón y muestra la tabla comparativa.
+- Código formateado con black (línea de 100). Despeje de pan y tilt de Abraham agregado como `docs/anexo_despeje_pan_tilt.tex`.
+- Verificación: `pytest -q` con 37 pruebas aprobadas; `validate_contract.py zip G04_modulo_v1.0.0.zip`: APROBADO.
+- Siguen pendientes de cada integrante (no se completan por ellos): Marco, días 2 a 4 y su fila de uso de IA; Gabriel, horas, página de Hecht y nota al pie del datasheet; David, su fila de uso de IA.

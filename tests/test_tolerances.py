@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from tolerances import fabrication_errors
+from g04_simul.tolerances import fabrication_errors
 
 
 def test_misma_semilla_mismos_errores():

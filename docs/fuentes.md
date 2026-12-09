@@ -11,6 +11,9 @@ Formato APA 7. Cada fuente indica el dato usado. "PENDIENTE" = falta verificarlo
 3. Paquete de contrato v1.0, `samples/error_budget_inputs.json`.
    - Uso: `mount_tilt_error_deg` = 0.05° (tolerancia de montaje de cada láser).
 
+4. Lawrence Berkeley National Laboratory EHS. (s. f.). *Laser classification explanation*. Recuperado el 2 de diciembre de 2026, de https://ehs.lbl.gov/resource/laser-classification-explanation/
+   - Uso: límites de las clases 3B y 4 en la tabla informativa de seguridad.
+
 ## DOE (Marco)
 
 1. Edmund Optics. (s. f.-b). *532nm, 25.4mm dia., 9x9 spot matrix, diffractive beamsplitter* [Ficha de producto]. Recuperado el 2 de diciembre de 2026, de https://www.edmundoptics.com/p/532nm-254mm-dia-9x9-spot-matrix-diffractive-beamsplitter/42912/

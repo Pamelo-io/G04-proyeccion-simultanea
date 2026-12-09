@@ -104,6 +104,7 @@ def evaluate_spot(
         uniformity_index=uniformity,
     )
 
+
 def surface_normal(cloud, point, k: int = 8) -> tuple[float, float, float]:
     """Normal local de la nube en point: vector propio de menor valor propio de la covarianza
     de los k vecinos más cercanos en (x, z), orientada hacia −Y (hacia el dispositivo)."""

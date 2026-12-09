@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from aiming import aim_direction, aim_pan_tilt
+from g04_simul.aiming import aim_direction, aim_pan_tilt
 from drillproj_common.frames import direction_from_pan_tilt
 
 

@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "pattern_id": "PAT_G04_TESTGRID_0001",
+  "frame": "F",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "generator": {
+    "model": "g04_doe_test_grid",
+    "version": "1.0.0",
+    "equation_source": "malla de prueba alineada con la rejilla del DOE",
+    "equation_status": "no_aplica"
+  },
+  "section": {
+    "type": "rectangular",
+    "width_mm": 3500,
+    "height_mm": 3500
+  },
+  "holes": [
+    {
+      "id": "H001",
+      "role": "ayuda",
+      "x_mm": -608.035,
+      "y_mm": 0.0,
+      "z_mm": 1043.973,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H002",
+      "role": "ayuda",
+      "x_mm": -605.8,
+      "y_mm": 0.0,
+      "z_mm": 1348.55,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H003",
+      "role": "ayuda",
+      "x_mm": -605.8,
+      "y_mm": 0.0,
+      "z_mm": 1651.45,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H004",
+      "role": "ayuda",
+      "x_mm": -608.035,
+      "y_mm": 0.0,
+      "z_mm": 1956.027,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H005",
+      "role": "ayuda",
+      "x_mm": -302.346,
+      "y_mm": 0.0,
+      "z_mm": 1046.482,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H006",
+      "role": "ayuda",
+      "x_mm": -301.246,
+      "y_mm": 0.0,
+      "z_mm": 1349.377,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H007",
+      "role": "ayuda",
+      "x_mm": -301.246,
+      "y_mm": 0.0,
+      "z_mm": 1650.623,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H008",
+      "role": "ayuda",
+      "x_mm": -302.346,
+      "y_mm": 0.0,
+      "z_mm": 1953.518,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H009",
+      "role": "ayuda",
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "z_mm": 1047.308,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H010",
+      "role": "ayuda",
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "z_mm": 1349.65,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H011",
+      "role": "ayuda",
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "z_mm": 1650.35,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H012",
+      "role": "ayuda",
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "z_mm": 1952.692,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H013",
+      "role": "ayuda",
+      "x_mm": 302.346,
+      "y_mm": 0.0,
+      "z_mm": 1046.482,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H014",
+      "role": "ayuda",
+      "x_mm": 301.246,
+      "y_mm": 0.0,
+      "z_mm": 1349.377,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H015",
+      "role": "ayuda",
+      "x_mm": 301.246,
+      "y_mm": 0.0,
+      "z_mm": 1650.623,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H016",
+      "role": "ayuda",
+      "x_mm": 302.346,
+      "y_mm": 0.0,
+      "z_mm": 1953.518,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H017",
+      "role": "ayuda",
+      "x_mm": 608.035,
+      "y_mm": 0.0,
+      "z_mm": 1043.973,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H018",
+      "role": "ayuda",
+      "x_mm": 605.8,
+      "y_mm": 0.0,
+      "z_mm": 1348.55,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H019",
+      "role": "ayuda",
+      "x_mm": 605.8,
+      "y_mm": 0.0,
+      "z_mm": 1651.45,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    },
+    {
+      "id": "H020",
+      "role": "ayuda",
+      "x_mm": 608.035,
+      "y_mm": 0.0,
+      "z_mm": 1956.027,
+      "azimuth_deg": 0.0,
+      "inclination_deg": 0.0,
+      "length_mm": 2400,
+      "diameter_mm": 45
+    }
+  ]
+}

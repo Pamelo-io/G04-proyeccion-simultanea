@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from aiming import PACKAGE
-from impact import intersect_plane_y, intersect_surface, read_ply
+from g04_simul.aiming import PACKAGE
+from g04_simul.impact import intersect_plane_y, intersect_surface, read_ply
 
 
 def test_plano_y_constante():

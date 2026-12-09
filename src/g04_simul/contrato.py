@@ -12,7 +12,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]  # carpeta del módulo (contiene src/, data/, out/)
 DATA = ROOT / "data"
 OUT = ROOT / "out"
 PARAMS_PATH = ROOT / "configs" / "params_G04.json"
@@ -23,7 +23,10 @@ def _find_package() -> Path:
     if os.environ.get("DRILLPROJ_PKG"):
         return Path(os.environ["DRILLPROJ_PKG"]).resolve()
     for folder in (ROOT, *ROOT.parents):
-        for cand in (folder / "paquete_contrato_v1.0", folder / "trabajo" / "paquete_contrato_v1.0"):
+        for cand in (
+            folder / "paquete_contrato_v1.0",
+            folder / "trabajo" / "paquete_contrato_v1.0",
+        ):
             if (cand / "drillproj_common").is_dir():
                 return cand
     raise FileNotFoundError(

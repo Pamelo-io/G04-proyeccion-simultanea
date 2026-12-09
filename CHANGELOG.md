@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0] - 2026-12-09
+
+Entrega final (día 15).
+
+### Agregado
+- Paquete `src/g04_simul/` con la interfaz obligatoria `python -m g04_simul run --arch {fixed_lasers|doe|galvo} ... --seed 42`, y `pyproject.toml`.
+- Modo `python -m g04_simul demo` para la demostración en vivo con el mismo patrón.
+- Malla de prueba del DOE (`data/pattern_test_grid.json`, `out/proj_sim_doe_testgrid.json`).
+- `G04_fig01_esquema_arquitecturas.png`; figuras renumeradas según la ficha (seis en total).
+- `docs/seguridad_laser.md` con la tabla informativa IEC 60825-1.
+- `tests/test_reproducibilidad.py`: salida idéntica en dos corridas (37 pruebas en total).
+- `docs/anexo_despeje_pan_tilt.tex` (despeje de Abraham).
+
+### Cambiado
+- Error de representación del DOE medido en el plano del patrón: 24.66 mm con la malla de muestra.
+- Código formateado con black (línea de 100).
+- Capítulo actualizado: pies de figura con fuente, tabla de seguridad, referencias con fecha de consulta.
+
 ## [0.3.0] - 2026-12-02
 
 Integración de las cuatro partes del grupo sobre la estructura de los láseres fijos (Abraham).

@@ -2,15 +2,16 @@
 
 Correr desde la carpeta del módulo: pytest -q
 """
+
 import copy
 import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from contrato import SCHEMAS
-from galvo import periodo_refresco_s, simular_galvo
-from impact import read_ply
+from g04_simul.contrato import SCHEMAS
+from g04_simul.galvo import periodo_refresco_s, simular_galvo
+from g04_simul.impact import read_ply
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -38,8 +39,8 @@ def test_angulo_espejo_h001():
     r = simular_galvo(PATTERN, POSE, params_sin_error(), seed=42)
     h001 = r["points"][0]
     assert h001["hole_id"] == "H001"
-    assert abs(h001["pan_deg"] / 2 - (-0.859)) < 0.001     # espejo X
-    assert abs(h001["tilt_deg"] / 2 - 1.145) < 0.001       # espejo Y
+    assert abs(h001["pan_deg"] / 2 - (-0.859)) < 0.001  # espejo X
+    assert abs(h001["tilt_deg"] / 2 - 1.145) < 0.001  # espejo Y
 
 
 def test_sin_error_cae_exacto():
@@ -81,7 +82,7 @@ def test_superficie_real_sin_error():
     objetivo está en y = 0 y el haz cae sobre la roca, que tiene ±15 mm de relieve."""
     r = simular_galvo(PATTERN, POSE, params_sin_error(), seed=42, nube=NUBE)
     for p in r["points"]:
-        assert abs(p["projected_mm"][1]) < 25.0          # el impacto está sobre la roca
+        assert abs(p["projected_mm"][1]) < 25.0  # el impacto está sobre la roca
     assert 0.0 < r["summary"]["max_mm"] < 20.0
 
 

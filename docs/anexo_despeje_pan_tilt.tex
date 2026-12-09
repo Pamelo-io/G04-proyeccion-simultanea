@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\newcommand{\paso}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{Día 4: despeje de pan y tilt, paso a paso}
+\author{Pamelo (G04, láseres fijos)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Qué vamos a hacer}
+
+El contrato da una fórmula que convierte dos ángulos (pan y tilt) en una dirección. En el día 4
+necesitamos lo contrario: conocemos hacia dónde tiene que ir el haz (la dirección) y queremos
+saber qué ángulos poner. A eso se le llama \emph{despejar}.
+
+\section{Qué son pan y tilt}
+
+Piensa en tu cabeza:
+\begin{itemize}
+  \item \textbf{Pan} es girar la cabeza a la izquierda o a la derecha (decir ``no'').
+        Pan positivo es hacia la derecha.
+  \item \textbf{Tilt} es mirar hacia arriba o hacia abajo (decir ``sí'').
+        Tilt positivo es hacia arriba.
+\end{itemize}
+Con pan $=0$ y tilt $=0$ el láser apunta recto hacia adelante, por el eje $+Y$ del marco D.
+
+\section{Repaso: seno y coseno}
+
+En un triángulo rectángulo con hipotenusa $1$ y un ángulo $\alpha$:
+\[
+  \text{cateto opuesto} = \sin\alpha, \qquad \text{cateto adyacente} = \cos\alpha .
+\]
+Tres cosas que vamos a usar:
+\[
+  \sin^2\alpha + \cos^2\alpha = 1, \qquad
+  \tan\alpha = \frac{\sin\alpha}{\cos\alpha}, \qquad
+  \text{si } \sin\alpha = s \text{ entonces } \alpha = \arcsin(s).
+\]
+
+\section{De dónde sale la fórmula del contrato}
+
+Entender de dónde sale la fórmula hace que el despeje sea obvio. La dirección es un vector de
+largo $1$:
+\[
+  \vec d = (d_x,\ d_y,\ d_z).
+\]
+
+\paso{Primero el tilt (vista de lado).}
+Mirando de lado, el vector de largo $1$ sube con un ángulo tilt. Su altura es el cateto
+opuesto y su ``sombra'' en el piso es el cateto adyacente:
+\[
+  d_z = \sin(\text{tilt}), \qquad \text{sombra en el piso} = \cos(\text{tilt}).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  \draw[->] (0,0) -- (2.2,0) node[right] {piso (horizontal)};
+  \draw[->] (0,0) -- (0,1.3) node[above] {$Z$};
+  \draw[very thick,blue,->] (0,0) -- (1.73,1) node[above right] {$\vec d$ (largo 1)};
+  \draw[dashed] (1.73,1) -- (1.73,0);
+  \draw (0.5,0) arc (0:30:0.5);
+  \node at (0.68,0.17) {tilt};
+  \node[below] at (0.87,0) {$\cos(\text{tilt})$};
+  \node[right] at (1.73,0.5) {$\sin(\text{tilt}) = d_z$};
+\end{tikzpicture}
+\end{center}
+
+\paso{Después el pan (vista desde arriba).}
+Ahora miramos desde arriba la sombra, que mide $\cos(\text{tilt})$. Esa sombra gira un ángulo
+pan respecto al eje $Y$. Se reparte entre $X$ y $Y$ igual que antes, pero ahora la hipotenusa
+mide $\cos(\text{tilt})$ en lugar de $1$:
+\[
+  d_x = \sin(\text{pan})\cdot\cos(\text{tilt}), \qquad
+  d_y = \cos(\text{pan})\cdot\cos(\text{tilt}).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  \draw[->] (-0.3,0) -- (1.5,0) node[right] {$X$};
+  \draw[->] (0,-0.2) -- (0,1.4) node[above] {$Y$ (hacia la roca)};
+  \draw[very thick,blue,->] (0,0) -- (0.6,1.04) node[above right] {sombra, largo $\cos(\text{tilt})$};
+  \draw[dashed] (0.6,1.04) -- (0,1.04);
+  \draw[dashed] (0.6,1.04) -- (0.6,0);
+  \draw (0,0.45) arc (90:60:0.45);
+  \node at (0.17,0.6) {pan};
+  \node[below] at (0.6,0) {$d_x$};
+  \node[left] at (0,1.04) {$d_y$};
+\end{tikzpicture}
+\end{center}
+
+\paso{Juntando todo, la fórmula del contrato:}
+\[
+  \boxed{\vec d = \big(\sin(\text{pan})\cos(\text{tilt}),\ \cos(\text{pan})\cos(\text{tilt}),\ \sin(\text{tilt})\big)}
+\]
+
+\section{El despeje}
+
+\paso{Paso A: sacar el tilt.}
+La tercera componente solo tiene tilt:
+\[
+  d_z = \sin(\text{tilt})
+  \quad\Longrightarrow\quad
+  \boxed{\text{tilt} = \arcsin(d_z)}
+\]
+Funciona siempre, porque el tilt va de $-90^\circ$ a $90^\circ$, que es justo lo que devuelve
+$\arcsin$.
+
+\paso{Paso B: sacar el pan.}
+Dividimos la primera componente entre la segunda:
+\[
+  \frac{d_x}{d_y}
+  = \frac{\sin(\text{pan})\,\cancel{\cos(\text{tilt})}}{\cos(\text{pan})\,\cancel{\cos(\text{tilt})}}
+  = \frac{\sin(\text{pan})}{\cos(\text{pan})}
+  = \tan(\text{pan}).
+\]
+El $\cos(\text{tilt})$ se va porque está arriba y abajo. Entonces:
+\[
+  \text{pan} = \arctan\!\left(\frac{d_x}{d_y}\right).
+\]
+
+\paso{Paso C: por qué en el código se usa $\operatorname{atan2}$ y no $\arctan$.}
+$\arctan$ solo devuelve ángulos entre $-90^\circ$ y $90^\circ$. Al dividir $d_x/d_y$ se pierde
+el signo de cada uno: $\frac{150}{-5000}$ y $\frac{-150}{5000}$ dan lo mismo, aunque son
+direcciones opuestas. $\operatorname{atan2}(d_x, d_y)$ recibe los dos números por separado,
+mira sus signos y elige el ángulo correcto en todo el círculo:
+\[
+  \boxed{\text{pan} = \operatorname{atan2}(d_x,\ d_y)}
+\]
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$d_x$ & $d_y$ & Hacia dónde apunta & $\arctan(d_x/d_y)$ & $\operatorname{atan2}(d_x,d_y)$ \\
+\midrule
+$-150$ & $5000$  & adelante, un poco a la izquierda & $-1.72^\circ$ & $-1.72^\circ$ (bien) \\
+$150$  & $-5000$ & atrás, un poco a la derecha      & $-1.72^\circ$ & $178.28^\circ$ (bien) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En nuestro caso el frente siempre está adelante ($d_y>0$) y las dos dan lo mismo, pero
+$\operatorname{atan2}$ es la forma correcta en general.
+
+\section{Comprobación}
+
+Si el despeje está bien, al volver a meter pan y tilt en la fórmula tiene que salir un vector de
+largo $1$:
+\[
+  d_x^2 + d_y^2
+  = \cos^2(\text{tilt})\,\big(\sin^2(\text{pan}) + \cos^2(\text{pan})\big)
+  = \cos^2(\text{tilt}),
+\]
+\[
+  d_x^2 + d_y^2 + d_z^2 = \cos^2(\text{tilt}) + \sin^2(\text{tilt}) = 1. \checkmark
+\]
+Esto es lo que verifica la prueba de ida y vuelta de \texttt{test\_aiming.py}.
+
+\section{Ejemplo resuelto: taladro H001}
+
+\paso{Datos.}
+El taladro H001 está en $(-150,\ 0,\ 1700)$ mm en el marco F (\texttt{pattern\_sample.json}).
+El dispositivo está en $(0,\ -5000,\ 1500)$ mm y no está girado
+(\texttt{device\_pose\_sample.json}).
+
+\paso{1. Pasar el objetivo al marco D.}
+Como el dispositivo no está girado, basta restar su posición:
+\[
+  (-150-0,\ \ 0-(-5000),\ \ 1700-1500) = (-150,\ 5000,\ 200)\ \text{mm}.
+\]
+
+\paso{2. Largo del vector.}
+\[
+  \sqrt{(-150)^2 + 5000^2 + 200^2} = \sqrt{22\,500 + 25\,000\,000 + 40\,000}
+  = \sqrt{25\,062\,500} = 5006.25\ \text{mm}.
+\]
+
+\paso{3. Normalizar (dividir entre el largo).}
+\[
+  \vec d = \left(\frac{-150}{5006.25},\ \frac{5000}{5006.25},\ \frac{200}{5006.25}\right)
+  = (-0.02996,\ 0.99875,\ 0.03995).
+\]
+
+\paso{4. Tilt.}
+\[
+  \text{tilt} = \arcsin(0.03995) = 2.2896^\circ.
+\]
+
+\paso{5. Pan.}
+\[
+  \text{pan} = \operatorname{atan2}(-0.02996,\ 0.99875) = -1.7184^\circ.
+\]
+Negativo significa hacia la izquierda, y tiene sentido porque el taladro está en $x=-150$.
+
+\paso{6. Comparar con la muestra.}
+En \texttt{projection\_result\_sample.json}, H001 tiene pan $=-1.7184^\circ$ y
+tilt $=2.2896^\circ$. Coinciden, así que el despeje es correcto.
+
+\section{Ejercicios para hacer en papel}
+
+Hazlos igual que el ejemplo: pasar a D, largo, normalizar, tilt, pan y comparar con la muestra.
+\begin{enumerate}
+  \item Taladro H016, en $(0,\ 0,\ 3100)$ mm del marco F.
+  \item Taladro H012, en $(1500,\ 0,\ 1000)$ mm del marco F.
+\end{enumerate}
+
+\section{Relación con el código}
+
+En \texttt{aiming.py}:
+\begin{itemize}
+  \item \texttt{aim\_direction} hace los pasos 1 a 3: objetivo menos origen y dividir entre el
+        largo.
+  \item \texttt{aim\_pan\_tilt} hace los pasos 4 y 5 con \texttt{pan\_tilt\_from\_direction} de
+        \texttt{frames.py}, que calcula exactamente $\arcsin(d_z)$ y
+        $\operatorname{atan2}(d_x, d_y)$.
+\end{itemize}
+En el programa el origen no es $(0,0,0)$ sino la posición de cada láser en la placa, por eso
+sus ángulos son un poco distintos a los de la muestra.
+
+\section{Para decir en la exposición}
+
+\begin{enumerate}
+  \item La tercera componente de la dirección solo depende del tilt, por eso
+        $\text{tilt}=\arcsin(d_z)$.
+  \item Al dividir $d_x$ entre $d_y$ se cancela el $\cos(\text{tilt})$ y queda $\tan(\text{pan})$.
+  \item Se usa $\operatorname{atan2}$ porque mira los signos de $d_x$ y $d_y$ y no se confunde de
+        lado.
+\end{enumerate}
+
+\newpage
+\section*{Respuestas de los ejercicios}
+
+\paso{H016.}
+En D: $(0,\ 5000,\ 1600)$. Largo: $5249.76$ mm.
+$\vec d = (0,\ 0.95242,\ 0.30478)$.
+Tilt $=\arcsin(0.30478) = 17.7447^\circ$. Pan $=\operatorname{atan2}(0,\ 0.95242) = 0^\circ$.
+La muestra dice pan $=0^\circ$ y tilt $=17.7447^\circ$.
+
+\paso{H012.}
+En D: $(1500,\ 5000,\ -500)$. Largo: $5244.04$ mm.
+$\vec d = (0.28604,\ 0.95346,\ -0.09535)$.
+Tilt $=\arcsin(-0.09535) = -5.4712^\circ$. Pan $=\operatorname{atan2}(0.28604,\ 0.95346) = 16.6992^\circ$.
+La muestra dice pan $=16.6992^\circ$ y tilt $=-5.4712^\circ$.
+
+\end{document}
