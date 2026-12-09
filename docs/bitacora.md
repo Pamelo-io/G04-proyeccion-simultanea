@@ -1,15 +1,140 @@
 # Bitácora del módulo G04 (Proyección simultánea)
 
-Una sección por integrante, con el texto que entregó cada uno. Al final está el registro de la integración (2026-12-02) y del cierre de la versión 1.0.0 (2026-12-09).
+Esta bitácora tiene dos partes:
 
-| Integrante | Rol | Sección |
+- **Parte A. Registro día por día**, ordenado según los 15 días del plan de la ficha G04.
+- **Parte B. Detalle por integrante**, con el texto que entregó cada uno (secciones 1 a 7).
+
+Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, de un archivo del módulo o de un commit del repositorio. La fecha es la de esa evidencia. Varios días del plan se hicieron el mismo día real; por ejemplo, Gabriel hizo sus días 2 a 7 entre el 25-11 y el 02-12, y la integración cubrió los días 8 a 10 el 02-12. Entre el 04-12 y el 08-12 no hay actividad registrada.
+
+| Integrante | Rol en la ficha | Sección de detalle |
 |---|---|---|
-| Abraham | Láseres fijos | 1 |
-| Marco | DOE (rejilla) | 2 |
-| Gabriel | Galvo (espejos) | 3 |
-| David | Perspectiva, uniformidad, matriz de decisión e integración | 4 |
+| Abraham | A: láseres fijos | 1 |
+| Marco | B: DOE y error de representación | 2 |
+| Gabriel | A: galvo | 3 |
+| David | C: perspectiva, uniformidad, matriz de decisión e integración | 4 |
 
 ---
+
+## Parte A. Registro día por día
+
+### Día 1. Lectura, instalación y fuentes
+
+| Fecha | Integrante | Hecho | Evidencia | Bloqueos |
+|---|---|---|---|---|
+| 2026-11-24 | Gabriel | Lectura de la ficha y del manual; reparto de roles; instalación de dependencias; pruebas del paquete 6/6 | `pytest tests/test_frames.py` | Paquete con carpeta doble; `ModuleNotFoundError: drillproj_common` |
+| 2026-11-25 | David | Revisión de la ficha G04; alcance de las tres arquitecturas, unidades y roles | Sección 4 | Ninguno |
+| 2026-11-26 | Abraham | Python 3.11.9 con `.venv`; numpy 2.2.6, scipy 1.15.3, pytest 8.4.1; `leer_patron.py` (7 claves del patrón) | `src/g04_simul/leer_patron.py` | Script ejecutado desde otra carpeta; error de sintaxis en `__name__` (corregidos) |
+| 2026-11-27 | Abraham | Lectura de los 4 archivos del contrato; tabla de campos con unidad y marco; preguntas 1 a 3 | Sección 1, día 1 | El contrato no define el marco de `target_mm` |
+| s. f. | Marco | Lectura de la ficha y del paquete; instalación de dependencias | Sección 2, día 1 | Python 3.12.3 en lugar de 3.11 |
+
+**Siguiente paso:** modelar los láseres fijos (A) y los ángulos de la rejilla (B), y preparar la incidencia (C).
+
+### Día 2. Núcleo: placa y ángulos
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-11-25 | Gabriel | Ángulos ópticos por taladro; giro de espejo = óptico / 2; H001: −0.859° y 1.145°; rango ±8.87° mecánicos | `paso2_angulos.py` (entrega de Gabriel) |
+| 2026-11-26 | David | Ecuaciones de incidencia, mancha d(z) = d0 + θ·z, alargamiento 1/cos α y uniformidad | Sección 4 |
+| 2026-11-28 | Abraham | Placa de 4 × 6 con paso de 30 mm, centrada; se quitan dos esquinas opuestas → 22 puntos simétricos con y = 0 | `plate.py` |
+
+**Siguiente paso:** pruebas de la placa y superficie de la roca.
+
+### Día 3. Núcleo: pruebas de la placa y superficie
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-11-26 | Gabriel | Análisis del `.ply`: el punto más cercano da 31.9 mm de error medio; se elige la interpolación (1.86 mm de error de profundidad) | Sección 3, día 3 |
+| 2026-11-29 | Abraham | Pruebas de simetría respecto al origen y de número de puntos: pasan | `tests/test_plate.py` |
+
+**Siguiente paso:** apuntado de los láseres y disparo del galvo con error.
+
+### Día 4. Núcleo: apuntado y disparo con error
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-11-27 | Gabriel | Error de espejo σ = 0.01°, semilla 42: MAE 1.88 mm sobre un plano; con σ = 0 el error es 0 | `paso3_disparo.py` (entrega de Gabriel) |
+| 2026-11-28 | David | Módulo `optics_perspective.py`: incidencia, mancha, alargamiento y uniformidad | `perspectiva.py`, `tests/test_perspectiva.py` |
+| 2026-11-30 | Abraham | `aiming.py`: dirección objetivo − origen; tilt = asin(d_z), pan = atan2(d_x, d_y); despeje en papel; H001 a mano: pan −1.72°, tilt 2.29° (igual que la muestra); prueba de ida y vuelta con 100 objetivos | `aiming.py`, `tests/test_aiming.py`, `docs/anexo_despeje_pan_tilt.tex` |
+
+**Siguiente paso:** primera salida en el formato del contrato.
+
+### Día 5. Entrega 1: salidas del contrato
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-11-30 | Gabriel | `galvo.py` con los argumentos de la interfaz y `params_G04.json`; `proj_sim_galvo.json` APROBADO; dos corridas idénticas | `galvo.py` |
+| 2026-11-30 | David | Estructura de `matriz_decision.csv` con 6 criterios y pesos que suman 1; revisión de la norma IEC 60825-1 | `docs/matriz_decision.csv` |
+| 2026-12-01 | Abraham | `impact.py`: corte con un plano y = constante y con la superficie (media de 8 vecinos, tolerancia 0.01 mm) | `impact.py`, `tests/test_impact.py` |
+| s. f. | Marco | Órdenes de difracción 2D (α = m·s, β = n·s, s = λ/Λ) | Sección 2, días 5 a 7 |
+
+**Entrega 1:** versión 0.1.0, las entregas individuales (ver CHANGELOG).
+
+### Día 6. Tolerancias, pruebas y figura de refresco
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-01 | Gabriel | 5 pruebas del galvo y `pytest.ini`; fig03 de 1800 × 1000 px APROBADA | `tests/test_galvo.py`, `figures/G04_fig03_refresco_vs_n.png` |
+| 2026-12-02 | Abraham | `tolerances.py`: 0.05° en pan y tilt, 0.5 mm de posición, generador de fabricación con semilla 2026; prueba de reproducibilidad | `tolerances.py`, `tests/test_tolerances.py` |
+| s. f. | Marco | Ajuste de la rejilla fija a la malla (giro, escala y orientación) con semilla 42 | Sección 2 |
+
+### Día 7. Salidas completas, fuentes y borradores
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | Abraham | `output.py`: láser i → taladro i, errores de fabricación e impacto sobre el `.ply`; `proj_sim_fixed.json` APROBADO (RMSE 9.05 mm); 11 pruebas | `output.py`, `out/proj_sim_fixed.json` |
+| 2026-12-02 | Gabriel | 5 fuentes verificadas en el original; con t_dwell = 1 ms, f = 45 Hz | `docs/fuentes.md` |
+| 2026-12-02 | David | Borrador del capítulo y de `fuentes.md`; plan de las figuras | Sección 4 |
+| s. f. | Marco | `proj_sim_doe.json` con M = 12: RMSE de representación 24.6 mm y RMSE 3D 26.6 mm; APROBADO | Sección 2 |
+
+**Bloqueos del día:** Marco no entregó código; el galvo usaba un plano provisional; el capítulo de David no pasaba el validador.
+
+### Día 8. DOE e integración del galvo
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | Grupo | `doe.py` reconstruido desde el módulo base G04 con el modelo de la bitácora de Marco: RMSE 26.08 mm | `doe.py`, `tests/test_doe.py` |
+| 2026-12-02 | Grupo | El galvo corta el haz con la superficie común (`impact.intersect_surface`): RMSE de 2.04 a 7.35 mm. Se agrega el tiempo de salto (350 µs): f de 45 a 33.7 Hz | `galvo.py`, `configs/params_G04.json` |
+
+### Días 9 y 10. Entrega 2: tres salidas validadas
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | Grupo | Parámetros unificados; las tres salidas con el mismo objetivo (y = 0) y validadas; interfaz común `run.py`; 33 pruebas | `out/`, `tests/test_integracion.py` |
+| 2026-12-02 | Grupo | Repositorio git y primer commit (`0b25fe8`) | Historial de GitHub |
+| 2026-12-03 | Grupo | Avance presentado con la versión 0.3.0; README con resumen y estado de cada parte (`f5340d0`) | `README.md`, CHANGELOG |
+
+**Entrega 2:** versión 0.3.0, presentada como avance el 03-12. No se generó la versión 0.2.0.
+
+### Días 11 a 13. Perspectiva, uniformidad y matriz de decisión
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | Grupo | Normal local de la nube y `evaluate_result` para las tres salidas: incidencia máxima de unos 23°, mancha media de 7.17 mm, uniformidad mín/máx de 0.92 | `perspectiva.py`, `figures/G04_fig05_perspectiva.png` |
+| 2026-12-02 | Grupo | Matriz calculada con la simulación, escala 1 a 5, con los pesos de David: galvo 3.51, láseres fijos 3.35, DOE 2.15 | `matriz.py`, `docs/matriz_decision.csv` |
+| 2026-12-09 | Grupo | Malla de prueba del DOE: error de representación de 0.000 mm frente a 24.66 mm con la malla de muestra | `data/pattern_test_grid.json`, `out/proj_sim_doe_testgrid.json` |
+| 2026-12-09 | Grupo | Tabla informativa de seguridad láser IEC 60825-1 | `docs/seguridad_laser.md` |
+
+### Día 14. Capítulo y puerta de calidad
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-02 | Grupo | Capítulo armado con el texto de cada parte; APROBADO (2107 palabras) | `docs/capitulo_G04.md` |
+| 2026-12-09 | Grupo | Capítulo actualizado (6 figuras con fuente, tabla de seguridad, referencias con fecha de consulta): APROBADO, 2185 palabras | `docs/capitulo_G04.md` |
+| 2026-12-09 | Grupo | Paquete `src/g04_simul` con `python -m g04_simul run`; código con black; prueba de salida idéntica; 37 pruebas; `validate_contract.py zip`: APROBADO | `tests/test_reproducibilidad.py`, `G04_modulo_v1.0.0.zip` |
+
+### Día 15. Entrega final y demostración
+
+| Fecha | Integrante | Hecho | Evidencia |
+|---|---|---|---|
+| 2026-12-09 | Grupo | Versión 1.0.0 publicada (etiqueta `v1.0.0`); modo `python -m g04_simul demo` preparado | Repositorio, CHANGELOG |
+| 2026-12-10 | Grupo | Demostración de las tres arquitecturas con el mismo patrón y comparación en vivo | Pendiente: se registra después de la exposición |
+
+**Pendientes de cada integrante:** Marco, fechas de sus días y fila de uso de IA; Gabriel, horas, página de Hecht y nota al pie del datasheet; David, fila de uso de IA.
+
+---
+
+## Parte B. Detalle por integrante
 
 ## 1. Abraham (láseres fijos)
 ### Día 0 (26-11-2026):
