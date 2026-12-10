@@ -1,14 +1,11 @@
 """Rutas comunes del módulo: paquete del contrato, datos de entrada y parámetros.
 
-El paquete del contrato (drillproj_common, schemas, tools) no se copia al módulo. Se busca en
-la variable de entorno DRILLPROJ_PKG o en una carpeta paquete_contrato_v1.0 (o
-trabajo/paquete_contrato_v1.0) en esta carpeta o en alguna carpeta superior.
+drillproj_common/ y schemas/ (contrato v1.0.1, sin modificar) van en la raíz del módulo.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -19,25 +16,10 @@ PARAMS_PATH = ROOT / "configs" / "params_G04.json"
 PARAMS_REF = "configs/params_G04.json"
 
 
-def _find_package() -> Path:
-    if os.environ.get("DRILLPROJ_PKG"):
-        return Path(os.environ["DRILLPROJ_PKG"]).resolve()
-    for folder in (ROOT, *ROOT.parents):
-        for cand in (
-            folder / "paquete_contrato_v1.0",
-            folder / "trabajo" / "paquete_contrato_v1.0",
-        ):
-            if (cand / "drillproj_common").is_dir():
-                return cand
-    raise FileNotFoundError(
-        "No se encontró paquete_contrato_v1.0. Defina DRILLPROJ_PKG con la ruta del paquete."
-    )
-
-
-PACKAGE = _find_package()
-SCHEMAS = PACKAGE / "schemas"
-if str(PACKAGE) not in sys.path:
-    sys.path.insert(0, str(PACKAGE))
+PACKAGE = ROOT  # drillproj_common/ va en la raíz del módulo
+SCHEMAS = ROOT / "schemas"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def read_json(path: str | Path) -> dict:

@@ -78,7 +78,7 @@ def run_all(seed: int = 42) -> dict:
     results = compare(inputs, seed)
     params = load_params()
     doe.write_sweep_csv(doe.sweep_orders(*inputs[:3], params))
-    grid = doe.make_test_grid(params, inputs[1])
+    grid = doe.make_test_grid(params, inputs[1], inputs[2])
     write_json(grid, DATA / "pattern_test_grid.json")
     write_json(doe.simulate_doe(grid, inputs[1], inputs[2], params, seed, inputs[3]),
                OUT / "proj_sim_doe_testgrid.json")  # fmt: skip
@@ -109,7 +109,8 @@ def main(argv=None):
         ap.error("falta --arch (o use: python -m g04_simul all)")
     res = simulate(a.arch, *load_inputs(a.pattern, a.face, a.pose), a.seed)
     out = write_json(res, a.out or OUT / OUT_NAMES[a.arch])
-    print(f"{out}: RMSE = {res['summary']['rmse_mm']:.3f} mm")
+    print(f"{out}: RMSE = {res['summary']['rmse_mm']:.3f} mm "
+          f"(tangencial {res['summary']['tangential_rmse_mm']:.3f} mm)")
 
 
 if __name__ == "__main__":

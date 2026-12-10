@@ -6,387 +6,557 @@
   "pose_id": "POSE_SAMPLE_0001",
   "random_seed": 42,
   "params_ref": "configs/params_G04.json",
+  "target_definition": "surface_intersection",
+  "baseline_rmse_mm": 0.0,
   "points": [
     {
       "hole_id": "H001",
       "target_mm": [
         -150.0,
-        0.0,
+        4.909,
         1700.0
       ],
       "projected_mm": [
-        -149.618,
-        5.029,
-        1698.38
+        -149.467,
+        4.897,
+        1698.178
       ],
-      "error_3d_mm": 5.297,
-      "pan_deg": -1.7123,
-      "tilt_deg": 2.2688,
+      "error_3d_mm": 1.898,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.898,
+      "surface_normal": [
+        -0.0346,
+        -0.9994,
+        -0.0039
+      ],
+      "pan_deg": -1.7106,
+      "tilt_deg": 2.2665,
       "time_s": 0.0
     },
     {
       "hole_id": "H002",
       "target_mm": [
         150.0,
-        0.0,
+        -5.488,
         1700.0
       ],
       "projected_mm": [
-        151.199,
-        -3.695,
-        1701.498
+        151.308,
+        -5.54,
+        1701.643
       ],
-      "error_3d_mm": 4.163,
-      "pan_deg": 1.7334,
-      "tilt_deg": 2.3084,
+      "error_3d_mm": 2.1,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 2.1,
+      "surface_normal": [
+        -0.0352,
+        -0.9994,
+        -0.0037
+      ],
+      "pan_deg": 1.7353,
+      "tilt_deg": 2.3109,
       "time_s": 0.00135
     },
     {
       "hole_id": "H003",
       "target_mm": [
         -150.0,
-        0.0,
+        4.995,
         1400.0
       ],
       "projected_mm": [
-        -153.564,
-        5.071,
-        1397.619
+        -153.415,
+        5.104,
+        1397.719
       ],
-      "error_3d_mm": 6.64,
-      "pan_deg": -1.7574,
-      "tilt_deg": -1.1713,
+      "error_3d_mm": 4.108,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 4.108,
+      "surface_normal": [
+        -0.0338,
+        -0.9994,
+        0.0027
+      ],
+      "pan_deg": -1.7557,
+      "tilt_deg": -1.1701,
       "time_s": 0.0027
     },
     {
       "hole_id": "H004",
       "target_mm": [
         150.0,
-        0.0,
+        -4.466,
         1400.0
       ],
       "projected_mm": [
-        150.077,
-        -4.88,
-        1399.546
+        150.223,
+        -4.47,
+        1399.448
       ],
-      "error_3d_mm": 4.902,
-      "pan_deg": 1.7209,
-      "tilt_deg": -1.1516,
+      "error_3d_mm": 0.595,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 0.595,
+      "surface_normal": [
+        -0.0298,
+        -0.9995,
+        -0.0051
+      ],
+      "pan_deg": 1.7225,
+      "tilt_deg": -1.1526,
       "time_s": 0.00405
     },
     {
       "hole_id": "H005",
       "target_mm": [
         -700.0,
-        0.0,
+        13.049,
         1700.0
       ],
       "projected_mm": [
-        -701.963,
-        13.804,
-        1699.042
+        -700.031,
+        13.056,
+        1698.491
       ],
-      "error_3d_mm": 13.975,
-      "pan_deg": -7.9699,
-      "tilt_deg": 2.2514,
+      "error_3d_mm": 1.509,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.509,
+      "surface_normal": [
+        0.0105,
+        -0.9999,
+        -0.0047
+      ],
+      "pan_deg": -7.9495,
+      "tilt_deg": 2.2457,
       "time_s": 0.0054
     },
     {
       "hole_id": "H006",
       "target_mm": [
         700.0,
-        0.0,
+        -13.002,
         1700.0
       ],
       "projected_mm": [
-        699.542,
-        -14.417,
-        1700.801
+        701.558,
+        -13.025,
+        1701.377
       ],
-      "error_3d_mm": 14.447,
-      "pan_deg": 7.9872,
-      "tilt_deg": 2.2841,
+      "error_3d_mm": 2.079,
+      "error_normal_mm": 0.047,
+      "error_tangential_mm": 2.079,
+      "surface_normal": [
+        0.0061,
+        -0.9999,
+        0.0104
+      ],
+      "pan_deg": 8.0077,
+      "tilt_deg": 2.2899,
       "time_s": 0.00675
     },
     {
       "hole_id": "H007",
       "target_mm": [
         -700.0,
-        0.0,
+        8.57,
         1100.0
       ],
       "projected_mm": [
-        -701.173,
-        9.221,
-        1101.266
+        -699.889,
+        8.622,
+        1102.0
       ],
-      "error_3d_mm": 9.381,
-      "pan_deg": -7.9683,
-      "tilt_deg": -4.5074,
+      "error_3d_mm": 2.003,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 2.003,
+      "surface_normal": [
+        -0.0015,
+        -0.9997,
+        0.0258
+      ],
+      "pan_deg": -7.9548,
+      "tilt_deg": -4.4998,
       "time_s": 0.0081
     },
     {
       "hole_id": "H008",
       "target_mm": [
         700.0,
-        0.0,
+        -7.347,
         1100.0
       ],
       "projected_mm": [
-        699.703,
-        -8.054,
-        1099.114
+        700.837,
+        -7.303,
+        1098.466
       ],
-      "error_3d_mm": 8.108,
-      "pan_deg": 7.979,
-      "tilt_deg": -4.5471,
+      "error_3d_mm": 1.748,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.748,
+      "surface_normal": [
+        0.0062,
+        -0.9997,
+        -0.0253
+      ],
+      "pan_deg": 7.9905,
+      "tilt_deg": -4.5536,
       "time_s": 0.00945
     },
     {
       "hole_id": "H009",
       "target_mm": [
         -700.0,
-        0.0,
+        1.783,
         2300.0
       ],
       "projected_mm": [
-        -699.617,
-        1.951,
-        2298.565
+        -699.349,
+        1.818,
+        2298.258
       ],
-      "error_3d_mm": 2.452,
-      "pan_deg": -7.9622,
-      "tilt_deg": 8.9847,
+      "error_3d_mm": 1.86,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.86,
+      "surface_normal": [
+        -0.0003,
+        -0.9998,
+        -0.0205
+      ],
+      "pan_deg": -7.9594,
+      "tilt_deg": 8.9817,
       "time_s": 0.0108
     },
     {
       "hole_id": "H010",
       "target_mm": [
         700.0,
-        0.0,
+        -1.695,
         2300.0
       ],
       "projected_mm": [
-        701.393,
-        -1.215,
-        2299.75
+        701.564,
+        -1.683,
+        2299.946
       ],
-      "error_3d_mm": 1.865,
-      "pan_deg": 7.9872,
-      "tilt_deg": 9.0029,
+      "error_3d_mm": 1.565,
+      "error_normal_mm": 0.015,
+      "error_tangential_mm": 1.565,
+      "surface_normal": [
+        -0.0011,
+        -0.9997,
+        0.0225
+      ],
+      "pan_deg": 7.9898,
+      "tilt_deg": 9.0059,
       "time_s": 0.01215
     },
     {
       "hole_id": "H011",
       "target_mm": [
         -1500.0,
-        0.0,
+        -3.41,
         1000.0
       ],
       "projected_mm": [
-        -1499.177,
-        -3.915,
-        999.131
+        -1500.356,
+        -3.396,
+        998.738
       ],
-      "error_3d_mm": 4.094,
-      "pan_deg": -16.7029,
-      "tilt_deg": -5.4849,
+      "error_3d_mm": 1.312,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.312,
+      "surface_normal": [
+        0.0178,
+        -0.9997,
+        -0.0158
+      ],
+      "pan_deg": -16.7137,
+      "tilt_deg": -5.4883,
       "time_s": 0.0135
     },
     {
       "hole_id": "H012",
       "target_mm": [
         1500.0,
-        0.0,
+        3.7,
         1000.0
       ],
       "projected_mm": [
-        1503.401,
-        3.579,
-        999.294
+        1502.315,
+        3.657,
+        999.656
       ],
-      "error_3d_mm": 4.988,
-      "pan_deg": 16.7237,
-      "tilt_deg": -5.4743,
+      "error_3d_mm": 2.341,
+      "error_normal_mm": 0.08,
+      "error_tangential_mm": 2.339,
+      "surface_normal": [
+        0.0179,
+        -0.9998,
+        0.0103
+      ],
+      "pan_deg": 16.712,
+      "tilt_deg": -5.4707,
       "time_s": 0.01485
     },
     {
       "hole_id": "H013",
       "target_mm": [
         -1500.0,
-        0.0,
+        -5.996,
         2000.0
       ],
       "projected_mm": [
-        -1499.249,
-        -5.216,
-        1998.854
+        -1500.79,
+        -6.078,
+        1999.367
       ],
-      "error_3d_mm": 5.393,
-      "pan_deg": -16.7078,
-      "tilt_deg": 5.4642,
+      "error_3d_mm": 1.015,
+      "error_normal_mm": 0.056,
+      "error_tangential_mm": 1.013,
+      "surface_normal": [
+        0.0208,
+        -0.9997,
+        0.0144
+      ],
+      "pan_deg": -16.7267,
+      "tilt_deg": 5.4702,
       "time_s": 0.0162
     },
     {
       "hole_id": "H014",
       "target_mm": [
         1500.0,
-        0.0,
+        5.6,
         2000.0
       ],
       "projected_mm": [
-        1502.845,
-        6.102,
-        2001.311
+        1501.018,
+        5.613,
+        2000.702
       ],
-      "error_3d_mm": 6.859,
-      "pan_deg": 16.7099,
-      "tilt_deg": 5.4786,
+      "error_3d_mm": 1.236,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.236,
+      "surface_normal": [
+        0.0187,
+        -0.9998,
+        -0.0082
+      ],
+      "pan_deg": 16.6922,
+      "tilt_deg": 5.473,
       "time_s": 0.01755
     },
     {
       "hole_id": "H015",
       "target_mm": [
         -900.0,
-        0.0,
+        -11.678,
         3100.0
       ],
       "projected_mm": [
-        -897.016,
-        -12.459,
-        3096.81
+        -899.255,
+        -11.696,
+        3100.791
       ],
-      "error_3d_mm": 13.203,
-      "pan_deg": -10.1957,
-      "tilt_deg": 17.4898,
+      "error_3d_mm": 1.087,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.087,
+      "surface_normal": [
+        -0.0245,
+        -0.9997,
+        0.0003
+      ],
+      "pan_deg": -10.2191,
+      "tilt_deg": 17.5271,
       "time_s": 0.0189
     },
     {
       "hole_id": "H016",
       "target_mm": [
         0.0,
-        0.0,
+        0.079,
         3100.0
       ],
       "projected_mm": [
-        3.739,
-        1.09,
-        3099.567
+        3.738,
+        0.202,
+        3099.258
       ],
-      "error_3d_mm": 3.918,
+      "error_3d_mm": 3.813,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 3.813,
+      "surface_normal": [
+        0.0315,
+        -0.9995,
+        -0.0068
+      ],
       "pan_deg": 0.0428,
-      "tilt_deg": 17.7365,
+      "tilt_deg": 17.7363,
       "time_s": 0.02025
     },
     {
       "hole_id": "H017",
       "target_mm": [
         900.0,
-        0.0,
+        11.139,
         3100.0
       ],
       "projected_mm": [
-        900.995,
-        10.669,
-        3101.773
+        899.078,
+        11.156,
+        3098.365
       ],
-      "error_3d_mm": 10.861,
-      "pan_deg": 10.1937,
-      "tilt_deg": 17.465,
+      "error_3d_mm": 1.877,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.877,
+      "surface_normal": [
+        -0.0234,
+        -0.9997,
+        0.0026
+      ],
+      "pan_deg": 10.1715,
+      "tilt_deg": 17.4296,
       "time_s": 0.0216
     },
     {
       "hole_id": "H018",
       "target_mm": [
         -1200.0,
-        0.0,
+        -2.013,
         200.0
       ],
       "projected_mm": [
-        -1198.315,
-        -2.284,
-        202.815
+        -1198.87,
+        -1.988,
+        202.215
       ],
-      "error_3d_mm": 3.997,
-      "pan_deg": -13.4834,
-      "tilt_deg": -14.1657,
+      "error_3d_mm": 2.487,
+      "error_normal_mm": 0.045,
+      "error_tangential_mm": 2.487,
+      "surface_normal": [
+        -0.0337,
+        -0.9994,
+        0.0084
+      ],
+      "pan_deg": -13.4887,
+      "tilt_deg": -14.1709,
       "time_s": 0.02295
     },
     {
       "hole_id": "H019",
       "target_mm": [
         0.0,
-        0.0,
+        0.066,
         200.0
       ],
       "projected_mm": [
         -0.199,
-        -0.007,
-        198.436
+        0.062,
+        198.435
       ],
-      "error_3d_mm": 1.576,
+      "error_3d_mm": 1.577,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.577,
+      "surface_normal": [
+        0.0333,
+        -0.9994,
+        -0.0021
+      ],
       "pan_deg": -0.0023,
-      "tilt_deg": -14.591,
+      "tilt_deg": -14.5908,
       "time_s": 0.0243
     },
     {
       "hole_id": "H020",
       "target_mm": [
         1200.0,
-        0.0,
+        2.105,
         200.0
       ],
       "projected_mm": [
-        1198.901,
-        1.765,
-        200.874
+        1198.466,
+        2.058,
+        201.345
       ],
-      "error_3d_mm": 2.255,
-      "pan_deg": 13.4792,
-      "tilt_deg": -14.1752,
+      "error_3d_mm": 2.04,
+      "error_normal_mm": 0.09,
+      "error_tangential_mm": 2.038,
+      "surface_normal": [
+        -0.0293,
+        -0.9996,
+        -0.0021
+      ],
+      "pan_deg": 13.4738,
+      "tilt_deg": -14.1698,
       "time_s": 0.02565
     },
     {
       "hole_id": "H021",
       "target_mm": [
         -1400.0,
-        0.0,
+        3.369,
         2800.0
       ],
       "projected_mm": [
-        -1400.101,
-        5.363,
-        2802.347
+        -1398.592,
+        3.337,
+        2800.944
       ],
-      "error_3d_mm": 5.854,
-      "pan_deg": -15.6274,
-      "tilt_deg": 14.0671,
+      "error_3d_mm": 1.696,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.696,
+      "surface_normal": [
+        -0.0283,
+        -0.9996,
+        0.0091
+      ],
+      "pan_deg": -15.6174,
+      "tilt_deg": 14.0587,
       "time_s": 0.027
     },
     {
       "hole_id": "H022",
       "target_mm": [
         1400.0,
-        0.0,
+        -3.614,
         2800.0
       ],
       "projected_mm": [
-        1397.562,
-        -4.236,
-        2799.261
+        1398.755,
+        -3.589,
+        2800.369
       ],
-      "error_3d_mm": 4.943,
-      "pan_deg": 15.6289,
-      "tilt_deg": 14.0609,
+      "error_3d_mm": 1.298,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 1.298,
+      "surface_normal": [
+        -0.0232,
+        -0.9997,
+        -0.0088
+      ],
+      "pan_deg": 15.6397,
+      "tilt_deg": 14.0699,
       "time_s": 0.02835
     }
   ],
   "summary": {
-    "mae_mm": 6.326,
-    "rmse_mm": 7.35,
-    "max_mm": 14.447,
-    "p95_mm": 13.937
+    "mae_mm": 1.875,
+    "rmse_mm": 2.036,
+    "max_mm": 4.108,
+    "p95_mm": 3.747,
+    "tangential_mae_mm": 1.874,
+    "tangential_rmse_mm": 2.036,
+    "tangential_max_mm": 4.108,
+    "tangential_p95_mm": 3.747,
+    "normal_rmse_mm": 0.032
   },
-  "face_id": "FACE_SAMPLE_0001"
+  "face_id": "FACE_SAMPLE_0001",
+  "scan": {
+    "quasi_simultaneous": true,
+    "n_points": 22,
+    "cycle_s": 0.0297,
+    "refresh_hz": 33.67,
+    "max_mechanical_deg": 8.872,
+    "max_jump_mechanical_deg": 16.703,
+    "required_speed_deg_s": 47723.0
+  }
 }

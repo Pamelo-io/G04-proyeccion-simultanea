@@ -26,11 +26,12 @@ Formato APA 7. Cada fuente indica el dato usado. "PENDIENTE" = falta verificarlo
 
 ## Galvo (Gabriel)
 
-1. Cambridge Technology. (s. f.). *62xxH series galvanometer scanners* \[Datasheet].
+1. Cambridge Technology. (2019). *62xxH series galvanometer scanners* \[Datasheet].
 https://camtechfiles.s3-us-west-2.amazonaws.com/s3fs-public/Datasheet%20-%20Galvos-62xxH%20Series-DS00003\_R1\_v4\_1\_1.pdf
 
    * Tabla "Product Specifications": ángulo máximo de barrido 40°; respuesta a salto pequeño 100 µs (6210H, espejo Y de 3 mm), 200 µs (6220H, 5 mm), 250 µs (6230H, 10 mm), 350 µs (6240H, 15 mm).
-   * PENDIENTE: tamaño del salto (nota al pie ¹), si los 40° son mecánicos y si el datasheet da la repetibilidad.
+   * p. 8, nota 1: la respuesta a salto pequeño es para un paso de 0,1° asentado al 99 %.
+   * p. 2: repetibilidad a corto plazo de 8 µrad. No indica si los 40° son mecánicos ni da velocidad máxima.
    * Uso: justificar t\_dwell = 1 ms (mayor que el asentamiento) y el rango necesario (±8,9° mecánicos).
 2. Mańkowska, N. D., Marcinkowska, A. B., Waśkow, M., Sharma, R. I., Kot, J., \& Winklewski, P. J. (2021). Critical flicker fusion frequency: A narrative review. *Medicina, 57*(10), 1096. https://doi.org/10.3390/medicina57101096
 

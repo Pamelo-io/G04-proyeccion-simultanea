@@ -6,459 +6,620 @@
   "pose_id": "POSE_SAMPLE_0001",
   "random_seed": 42,
   "params_ref": "configs/params_G04.json",
+  "target_definition": "surface_intersection",
+  "baseline_rmse_mm": 24.708,
   "points": [
     {
       "hole_id": "H001",
       "target_mm": [
         -150.0,
-        0.0,
+        4.909,
         1700.0
       ],
       "projected_mm": [
-        -146.81627198210427,
-        5.0287500000004,
-        1702.567266191383
+        -146.859,
+        4.703,
+        1702.575
       ],
-      "error_3d_mm": 6.481921501519143,
-      "pan_deg": -1.6318568363833423,
-      "tilt_deg": 2.2801438826959846,
+      "error_3d_mm": 4.067,
+      "error_normal_mm": 0.087,
+      "error_tangential_mm": 4.066,
+      "surface_normal": [
+        -0.0346,
+        -0.9994,
+        -0.0039
+      ],
+      "pan_deg": -1.6325,
+      "tilt_deg": 2.2804,
       "time_s": 0.0,
       "order_m": -1,
       "order_n": 2,
-      "representation_error_mm": 7.601003554873401
+      "representation_error_mm": 7.4
     },
     {
       "hole_id": "H002",
       "target_mm": [
         150.0,
-        0.0,
+        -5.488,
         1700.0
       ],
       "projected_mm": [
-        137.77546470176136,
-        -3.694999999999709,
-        1702.1687577989546
+        137.691,
+        -4.933,
+        1702.137
       ],
-      "error_3d_mm": 12.953601763540776,
-      "pan_deg": 1.6318543014305067,
-      "tilt_deg": 2.2801336459568464,
+      "error_3d_mm": 12.506,
+      "error_normal_mm": 0.129,
+      "error_tangential_mm": 12.505,
+      "surface_normal": [
+        -0.0352,
+        -0.9994,
+        -0.0037
+      ],
+      "pan_deg": 1.6313,
+      "tilt_deg": 2.2803,
       "time_s": 0.0,
       "order_m": 1,
       "order_n": 2,
-      "representation_error_mm": 7.6013219065822355
+      "representation_error_mm": 7.827
     },
     {
       "hole_id": "H003",
       "target_mm": [
         -150.0,
-        0.0,
+        4.995,
         1400.0
       ],
       "projected_mm": [
-        -146.8395266009823,
-        5.262499999999818,
-        1417.4886512953756
+        -146.884,
+        4.919,
+        1417.514
       ],
-      "error_3d_mm": 18.534708589215487,
-      "pan_deg": -1.6305073868100368,
-      "tilt_deg": -0.982306023811413,
+      "error_3d_mm": 17.789,
+      "error_normal_mm": 0.018,
+      "error_tangential_mm": 17.789,
+      "surface_normal": [
+        -0.0338,
+        -0.9994,
+        0.0027
+      ],
+      "pan_deg": -1.6311,
+      "tilt_deg": -0.9821,
       "time_s": 0.0,
       "order_m": -1,
       "order_n": 0,
-      "representation_error_mm": 16.170821016731132
+      "representation_error_mm": 16.028
     },
     {
       "hole_id": "H004",
       "target_mm": [
         150.0,
-        0.0,
+        -4.466,
         1400.0
       ],
       "projected_mm": [
-        137.46086564594572,
-        -4.555000000000291,
-        1417.7082358850278
+        137.422,
+        -4.029,
+        1417.717
       ],
-      "error_3d_mm": 22.171141908093322,
-      "pan_deg": 1.6304843836633596,
-      "tilt_deg": -0.9823162520234682,
+      "error_3d_mm": 21.732,
+      "error_normal_mm": 0.152,
+      "error_tangential_mm": 21.731,
+      "surface_normal": [
+        -0.0298,
+        -0.9995,
+        -0.0051
+      ],
+      "pan_deg": 1.6299,
+      "tilt_deg": -0.9821,
       "time_s": 0.0,
       "order_m": 1,
       "order_n": 0,
-      "representation_error_mm": 16.17098905123967
+      "representation_error_mm": 16.333
     },
     {
       "hole_id": "H005",
       "target_mm": [
         -700.0,
-        0.0,
+        13.049,
         1700.0
       ],
       "projected_mm": [
-        -726.3526182036799,
-        12.913749999999709,
-        1706.501332406383
+        -726.455,
+        13.235,
+        1706.541
       ],
-      "error_3d_mm": 30.05815610295644,
-      "pan_deg": -8.195400791420349,
-      "tilt_deg": 2.293504856228572,
+      "error_3d_mm": 27.253,
+      "error_normal_mm": 0.493,
+      "error_tangential_mm": 27.248,
+      "surface_normal": [
+        0.0105,
+        -0.9999,
+        -0.0047
+      ],
+      "pan_deg": -8.196,
+      "tilt_deg": 2.2938,
       "time_s": 0.0,
       "order_m": -5,
       "order_n": 2,
-      "representation_error_mm": 20.23466453345706
+      "representation_error_mm": 22.231
     },
     {
       "hole_id": "H006",
       "target_mm": [
         700.0,
-        0.0,
+        -13.002,
         1700.0
       ],
       "projected_mm": [
-        713.7743574583915,
-        -14.417499999999563,
-        1704.7490285781307
+        713.953,
+        -12.831,
+        1704.827
       ],
-      "error_3d_mm": 20.49757307774349,
-      "pan_deg": 8.195398199078209,
-      "tilt_deg": 2.2934536141374027,
+      "error_3d_mm": 14.765,
+      "error_normal_mm": 0.036,
+      "error_tangential_mm": 14.765,
+      "surface_normal": [
+        0.0061,
+        -0.9999,
+        0.0104
+      ],
+      "pan_deg": 8.1949,
+      "tilt_deg": 2.2936,
       "time_s": 0.0,
       "order_m": 5,
       "order_n": 2,
-      "representation_error_mm": 20.23391684162952
+      "representation_error_mm": 18.274
     },
     {
       "hole_id": "H007",
       "target_mm": [
         -700.0,
-        0.0,
+        8.57,
         1100.0
       ],
       "projected_mm": [
-        -727.7995220088653,
-        10.284999999999854,
-        1128.1632621969957
+        -727.7,
+        9.183,
+        1128.268
       ],
-      "error_3d_mm": 40.88721054924278,
-      "pan_deg": -8.211426492523996,
-      "tilt_deg": -4.238764733060699,
+      "error_3d_mm": 39.582,
+      "error_normal_mm": 0.157,
+      "error_tangential_mm": 39.582,
+      "surface_normal": [
+        -0.0015,
+        -0.9997,
+        0.0258
+      ],
+      "pan_deg": -8.2121,
+      "tilt_deg": -4.2385,
       "time_s": 0.0,
       "order_m": -5,
       "order_n": -2,
-      "representation_error_mm": 33.43630642660301
+      "representation_error_mm": 33.854
     },
     {
       "hole_id": "H008",
       "target_mm": [
         700.0,
-        0.0,
+        -7.347,
         1100.0
       ],
       "projected_mm": [
-        715.5707521574669,
-        -7.701250000000073,
-        1129.3343451309574
+        715.44,
+        -8.234,
+        1129.385
       ],
-      "error_3d_mm": 34.09195474850172,
-      "pan_deg": 8.211383281130464,
-      "tilt_deg": -4.23881607454085,
+      "error_3d_mm": 33.206,
+      "error_normal_mm": 0.24,
+      "error_tangential_mm": 33.206,
+      "surface_normal": [
+        0.0062,
+        -0.9997,
+        -0.0253
+      ],
+      "pan_deg": 8.2108,
+      "tilt_deg": -4.2387,
       "time_s": 0.0,
       "order_m": 5,
       "order_n": -2,
-      "representation_error_mm": 33.43037643337112
+      "representation_error_mm": 33.152
     },
     {
       "hole_id": "H009",
       "target_mm": [
         -700.0,
-        0.0,
+        1.783,
         2300.0
       ],
       "projected_mm": [
-        -734.3597168856011,
-        2.012499999999818,
-        2293.7754755213764
+        -734.384,
+        1.832,
+        2293.778
       ],
-      "error_3d_mm": 34.976921043648815,
-      "pan_deg": -8.301531506147343,
-      "tilt_deg": 8.884131177410723,
+      "error_3d_mm": 34.943,
+      "error_normal_mm": 0.089,
+      "error_tangential_mm": 34.943,
+      "surface_normal": [
+        -0.0003,
+        -0.9998,
+        -0.0205
+      ],
+      "pan_deg": -8.3021,
+      "tilt_deg": 8.8845,
       "time_s": 0.0,
       "order_m": -5,
       "order_n": 6,
-      "representation_error_mm": 31.256231756827553
+      "representation_error_mm": 31.461
     },
     {
       "hole_id": "H010",
       "target_mm": [
         700.0,
-        0.0,
+        -1.695,
         2300.0
       ],
       "projected_mm": [
-        724.9587172394411,
-        -1.6137500000004366,
-        2292.8557642519804
+        724.872,
+        -1.913,
+        2292.824
       ],
-      "error_3d_mm": 26.011187203281487,
-      "pan_deg": 8.301570264445983,
-      "tilt_deg": 8.884079276224318,
+      "error_3d_mm": 25.888,
+      "error_normal_mm": 0.029,
+      "error_tangential_mm": 25.888,
+      "surface_normal": [
+        -0.0011,
+        -0.9997,
+        0.0225
+      ],
+      "pan_deg": 8.3011,
+      "tilt_deg": 8.8843,
       "time_s": 0.0,
       "order_m": 5,
       "order_n": 6,
-      "representation_error_mm": 31.2609978997439
+      "representation_error_mm": 31.057
     },
     {
       "hole_id": "H011",
       "target_mm": [
         -1500.0,
-        0.0,
+        -3.41,
         1000.0
       ],
       "projected_mm": [
-        -1504.423505697377,
-        -4.036250000000109,
-        968.2886292751515
+        -1504.839,
+        -2.887,
+        968.194
       ],
-      "error_3d_mm": 32.27181045380019,
-      "pan_deg": -16.705691282440185,
-      "tilt_deg": -5.862446725636208,
+      "error_3d_mm": 32.176,
+      "error_normal_mm": 0.107,
+      "error_tangential_mm": 32.176,
+      "surface_normal": [
+        0.0178,
+        -0.9997,
+        -0.0158
+      ],
+      "pan_deg": -16.7064,
+      "tilt_deg": -5.8621,
       "time_s": 0.0,
       "order_m": -10,
       "order_n": -3,
-      "representation_error_mm": 36.01594123501733
+      "representation_error_mm": 35.684
     },
     {
       "hole_id": "H012",
       "target_mm": [
         1500.0,
-        0.0,
+        3.7,
         1000.0
       ],
       "projected_mm": [
-        1496.4260616051467,
-        3.1412499999996726,
-        966.6996862612863
+        1496.284,
+        2.853,
+        966.735
       ],
-      "error_3d_mm": 33.63854013344619,
-      "pan_deg": 16.705639088433024,
-      "tilt_deg": -5.862550056836389,
+      "error_3d_mm": 33.483,
+      "error_normal_mm": 0.436,
+      "error_tangential_mm": 33.48,
+      "surface_normal": [
+        0.0179,
+        -0.9998,
+        0.0103
+      ],
+      "pan_deg": 16.7051,
+      "tilt_deg": -5.8625,
       "time_s": 0.0,
       "order_m": 10,
       "order_n": -3,
-      "representation_error_mm": 36.02522311497925
+      "representation_error_mm": 36.356
     },
     {
       "hole_id": "H013",
       "target_mm": [
         -1500.0,
-        0.0,
+        -5.996,
         2000.0
       ],
       "projected_mm": [
-        -1503.7820811112501,
-        -5.2162500000004,
-        2017.852921904675
+        -1503.677,
+        -5.768,
+        2017.832
       ],
-      "error_3d_mm": 18.979995314251347,
-      "pan_deg": -16.704327288324173,
-      "tilt_deg": 5.628988258594613,
+      "error_3d_mm": 18.209,
+      "error_normal_mm": 0.048,
+      "error_tangential_mm": 18.209,
+      "surface_normal": [
+        0.0208,
+        -0.9997,
+        0.0144
+      ],
+      "pan_deg": -16.705,
+      "tilt_deg": 5.6294,
       "time_s": 0.0,
       "order_m": -10,
       "order_n": 4,
-      "representation_error_mm": 14.528856573679121
+      "representation_error_mm": 14.02
     },
     {
       "hole_id": "H014",
       "target_mm": [
         1500.0,
-        0.0,
+        5.6,
         2000.0
       ],
       "projected_mm": [
-        1497.4836918981682,
-        5.193750000000364,
-        2017.6567672891847
+        1497.413,
+        5.11,
+        2017.654
       ],
-      "error_3d_mm": 18.576013475185434,
-      "pan_deg": 16.70434438065237,
-      "tilt_deg": 5.628884935382687,
+      "error_3d_mm": 17.85,
+      "error_normal_mm": 0.295,
+      "error_tangential_mm": 17.847,
+      "surface_normal": [
+        0.0187,
+        -0.9998,
+        -0.0082
+      ],
+      "pan_deg": 16.7039,
+      "tilt_deg": 5.629,
       "time_s": 0.0,
       "order_m": 10,
       "order_n": 4,
-      "representation_error_mm": 14.51945675438811
+      "representation_error_mm": 15.19
     },
     {
       "hole_id": "H015",
       "target_mm": [
         -900.0,
-        0.0,
+        -11.678,
         3100.0
       ],
       "projected_mm": [
-        -918.5022807978182,
-        -11.087499999999636,
-        3094.4712455993285
+        -918.535,
+        -11.158,
+        3094.488
       ],
-      "error_3d_mm": 22.26733428577047,
-      "pan_deg": -10.382557962059893,
-      "tilt_deg": 17.410443686421246,
+      "error_3d_mm": 19.344,
+      "error_normal_mm": 0.068,
+      "error_tangential_mm": 19.344,
+      "surface_normal": [
+        -0.0245,
+        -0.9997,
+        0.0003
+      ],
+      "pan_deg": -10.3831,
+      "tilt_deg": 17.4108,
       "time_s": 0.0,
       "order_m": -6,
       "order_n": 11,
-      "representation_error_mm": 17.178250590995923
+      "representation_error_mm": 17.016
     },
     {
       "hole_id": "H016",
       "target_mm": [
         0.0,
-        0.0,
+        0.079,
         3100.0
       ],
       "projected_mm": [
-        -4.325510031051307,
-        1.9750000000003638,
-        3067.6340671177018
+        -4.363,
+        0.329,
+        3067.146
       ],
-      "error_3d_mm": 32.713365362954654,
-      "pan_deg": 4.7772036871002294e-05,
-      "tilt_deg": 17.36159821324651,
+      "error_3d_mm": 33.143,
+      "error_normal_mm": 0.163,
+      "error_tangential_mm": 33.143,
+      "surface_normal": [
+        0.0315,
+        -0.9995,
+        -0.0068
+      ],
+      "pan_deg": -0.0004,
+      "tilt_deg": 17.3619,
       "time_s": 0.0,
       "order_m": 0,
       "order_n": 11,
-      "representation_error_mm": 36.77450809284765
+      "representation_error_mm": 36.65
     },
     {
       "hole_id": "H017",
       "target_mm": [
         900.0,
-        0.0,
+        11.139,
         3100.0
       ],
       "projected_mm": [
-        914.1865670950126,
-        10.6899999999996,
-        3100.611457145448
+        914.154,
+        10.706,
+        3100.634
       ],
-      "error_3d_mm": 17.77381967338494,
-      "pan_deg": 10.38265199671601,
-      "tilt_deg": 17.410378902755834,
+      "error_3d_mm": 14.175,
+      "error_normal_mm": 0.103,
+      "error_tangential_mm": 14.175,
+      "surface_normal": [
+        -0.0234,
+        -0.9997,
+        0.0026
+      ],
+      "pan_deg": 10.3823,
+      "tilt_deg": 17.4106,
       "time_s": 0.0,
       "order_m": 6,
       "order_n": 11,
-      "representation_error_mm": 17.188234753886206
+      "representation_error_mm": 18.207
     },
     {
       "hole_id": "H018",
       "target_mm": [
         -1200.0,
-        0.0,
+        -2.013,
         200.0
       ],
       "projected_mm": [
-        -1220.0045138893436,
-        -1.3599999999996726,
-        202.7151092027177
+        -1220.089,
+        -1.312,
+        202.724
       ],
-      "error_3d_mm": 20.233684635568018,
-      "pan_deg": -13.66099915405268,
-      "tilt_deg": -14.191322426498605,
+      "error_3d_mm": 20.285,
+      "error_normal_mm": 0.0,
+      "error_tangential_mm": 20.285,
+      "surface_normal": [
+        -0.0337,
+        -0.9994,
+        0.0084
+      ],
+      "pan_deg": -13.6618,
+      "tilt_deg": -14.1911,
       "time_s": 0.0,
       "order_m": -8,
       "order_n": -8,
-      "representation_error_mm": 15.310559719170872
+      "representation_error_mm": 14.997
     },
     {
       "hole_id": "H019",
       "target_mm": [
         0.0,
-        0.0,
+        0.066,
         200.0
       ],
       "projected_mm": [
-        -4.7190276708033245,
-        0.37625000000025466,
-        240.20015476975072
+        -4.783,
+        -0.283,
+        240.38
       ],
-      "error_3d_mm": 40.477935097188684,
-      "pan_deg": -5.382798013808585e-05,
-      "tilt_deg": -14.17816544569481,
+      "error_3d_mm": 40.664,
+      "error_normal_mm": 0.104,
+      "error_tangential_mm": 40.664,
+      "surface_normal": [
+        0.0333,
+        -0.9994,
+        -0.0021
+      ],
+      "pan_deg": -0.0008,
+      "tilt_deg": -14.178,
       "time_s": 0.0,
       "order_m": 0,
       "order_n": -8,
-      "representation_error_mm": 36.83272624060243
+      "representation_error_mm": 36.887
     },
     {
       "hole_id": "H020",
       "target_mm": [
         1200.0,
-        0.0,
+        2.105,
         200.0
       ],
       "projected_mm": [
-        1210.3462519235156,
-        1.648750000000291,
-        201.8457655166253
+        1210.236,
+        1.455,
+        201.902
       ],
-      "error_3d_mm": 10.638146256266412,
-      "pan_deg": 13.660893981576672,
-      "tilt_deg": -14.191407324368978,
+      "error_3d_mm": 10.432,
+      "error_normal_mm": 0.346,
+      "error_tangential_mm": 10.426,
+      "surface_normal": [
+        -0.0293,
+        -0.9996,
+        -0.0021
+      ],
+      "pan_deg": 13.6602,
+      "tilt_deg": -14.1914,
       "time_s": 0.0,
       "order_m": 8,
       "order_n": -8,
-      "representation_error_mm": 15.301461710866239
+      "representation_error_mm": 15.606
     },
     {
       "hole_id": "H021",
       "target_mm": [
         -1400.0,
-        0.0,
+        3.369,
         2800.0
       ],
       "projected_mm": [
-        -1385.399523637806,
-        5.362500000000182,
-        2799.302969056903
+        -1384.858,
+        3.214,
+        2798.788
       ],
-      "error_3d_mm": 15.569719598908142,
-      "pan_deg": -15.421082072422516,
-      "tilt_deg": 14.004735780347502,
+      "error_3d_mm": 15.191,
+      "error_normal_mm": 0.284,
+      "error_tangential_mm": 15.188,
+      "surface_normal": [
+        -0.0283,
+        -0.9996,
+        0.0091
+      ],
+      "pan_deg": -15.4217,
+      "tilt_deg": 14.0051,
       "time_s": 0.0,
       "order_m": -9,
       "order_n": 9,
-      "representation_error_mm": 21.738049367683082
+      "representation_error_mm": 20.653
     },
     {
       "hole_id": "H022",
       "target_mm": [
         1400.0,
-        0.0,
+        -3.614,
         2800.0
       ],
       "projected_mm": [
-        1374.087521024011,
-        -3.507499999999709,
-        2795.939320945759
+        1374.196,
+        -2.977,
+        2796.087
       ],
-      "error_3d_mm": 26.462203939064107,
-      "pan_deg": 15.421151659338136,
-      "tilt_deg": 14.004640193472037,
+      "error_3d_mm": 26.107,
+      "error_normal_mm": 0.004,
+      "error_tangential_mm": 26.107,
+      "surface_normal": [
+        -0.0232,
+        -0.9997,
+        -0.0088
+      ],
+      "pan_deg": 15.4208,
+      "tilt_deg": 14.0048,
       "time_s": 0.0,
       "order_m": 9,
       "order_n": 9,
-      "representation_error_mm": 21.734358709238535
+      "representation_error_mm": 22.817
     }
   ],
   "summary": {
-    "mae_mm": 24.375770214251453,
-    "rmse_mm": 26.08245498187092,
-    "max_mm": 40.88721054924278,
-    "p95_mm": 40.202884394511685,
-    "representation_rmse_mm": 24.65863798720056,
-    "representation_max_mm": 36.83272624060243,
-    "fit_roll_deg": 0.00017976086711444074,
-    "fit_scale": 0.9464895551520677,
-    "fit_pan0_deg": -1.1504069387205463e-05,
-    "fit_tilt0_deg": -0.9827089469419841,
+    "mae_mm": 23.309,
+    "rmse_mm": 25.271,
+    "max_mm": 40.664,
+    "p95_mm": 39.35,
+    "tangential_mae_mm": 23.308,
+    "tangential_rmse_mm": 25.27,
+    "tangential_max_mm": 40.664,
+    "tangential_p95_mm": 39.35,
+    "normal_rmse_mm": 0.205,
+    "representation_rmse_mm": 24.708,
+    "representation_max_mm": 36.887,
+    "fit_roll_deg": 0.0006927028947438809,
+    "fit_scale": 0.9464941752326271,
+    "fit_pan0_deg": -0.0006282646157650458,
+    "fit_tilt0_deg": -0.982498803987822,
     "n_orders": 625,
     "n_orders_used": 22,
     "first_order_angle_deg": 1.7223698309728674,

@@ -129,7 +129,7 @@ def evaluate_result(result: dict, origin_F, cloud, d0_mm: float, divergence_rad:
         hit = p["projected_mm"]
         ray = tuple(hit[i] - origin_F[i] for i in range(3))
         metrics.append(
-            evaluate_spot(ray, surface_normal(cloud, hit, k), math.sqrt(sum(r * r for r in ray)),
+            evaluate_spot(ray, p.get("surface_normal") or surface_normal(cloud, hit, k), math.sqrt(sum(r * r for r in ray)),
                           d0_mm, divergence_rad)  # fmt: skip
         )
     return metrics

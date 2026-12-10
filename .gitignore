@@ -4,3 +4,5 @@ __pycache__/
 paquete_contrato_v1.0/
 *.zip
 out_demo/
+drillproj_common/
+schemas/

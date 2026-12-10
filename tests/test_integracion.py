@@ -15,9 +15,9 @@ PARAMS = load_params()
 
 def test_parametros_de_abraham_coinciden_con_el_json():
     fx = PARAMS["fixed_lasers"]
-    assert fx["mount_sigma_deg"]["value"] == tolerances.ANGLE_SIGMA_DEG
-    assert fx["origin_sigma_mm"]["value"] == tolerances.POSITION_SIGMA_MM
-    assert fx["plate_pitch_mm"]["value"] == plate.PITCH_MM
+    assert fx["mount_sigma_deg"]["value"] == pytest.approx(tolerances.ANGLE_SIGMA_DEG)
+    assert fx["origin_sigma_mm"]["value"] == pytest.approx(tolerances.POSITION_SIGMA_MM)
+    assert fx["plate_pitch_mm"]["value"] == pytest.approx(plate.PITCH_MM)
     assert PARAMS["common"]["fabrication_seed"]["value"] == tolerances.FABRICATION_SEED
     assert PARAMS["galvo"]["quasi_simultaneous"] is True
 
@@ -41,7 +41,7 @@ def test_tres_salidas_cumplen_el_esquema(results):
 def test_mismo_objetivo_en_las_tres(results):
     t = [p["target_mm"] for p in results["fixed_lasers"]["points"]]
     for r in results.values():
-        assert [[float(x) for x in p["target_mm"]] for p in r["points"]] == t
+        assert [p["target_mm"] for p in r["points"]] == [pytest.approx(x, abs=1e-3) for x in t]
 
 
 def test_matriz_pesos_y_escala():
@@ -57,4 +57,4 @@ def test_matriz_pesos_y_escala():
 def test_out_coincide_con_la_simulacion(results):
     # los JSON de out/ son los que produce el código actual (python run.py all)
     for arch, name in (("fixed_lasers", "proj_sim_fixed.json"), ("galvo", "proj_sim_galvo.json")):
-        assert read_json(OUT / name)["summary"] == results[arch]["summary"]
+        assert read_json(OUT / name)["summary"] == pytest.approx(results[arch]["summary"])

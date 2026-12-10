@@ -1,6 +1,6 @@
 # G04 — Proyección simultánea de la malla de perforación
 
-**Versión 1.0.0 · Entrega final (día 15) · Exposición: 10 de diciembre de 2026**
+**Versión 1.0.2 · Contrato v1.0.1 y feedback del docente (día 15) · Exposición: 10 de diciembre de 2026**
 
 ## De qué trata
 
@@ -20,41 +20,44 @@ Todo es simulación: no se construye hardware. Las entradas son las muestras del
 
 ## Resultados
 
-| Arquitectura | RMSE | Error máximo | Puntaje en la matriz (1 a 5) |
-|---|---|---|---|
-| Láseres fijos | 9.05 mm | 15.95 mm | 3.35 |
-| DOE | 26.08 mm | 40.89 mm | 2.15 |
-| Galvo | 7.35 mm | 14.45 mm | **3.51** |
+| Arquitectura | RMSE 3D | RMSE tangencial | Error máximo | Puntaje (1 a 5) |
+|---|---|---|---|---|
+| Láseres fijos | 5.38 mm | 5.38 mm | 10.32 mm | 3.52 |
+| DOE | 25.27 mm | 25.27 mm | 40.66 mm | 2.15 |
+| Galvo | 2.04 mm | 2.04 mm | 4.11 mm | **3.75** |
 
 Qué significan:
 
-- **Galvo** es el más exacto y el único que cambia la malla por software. Pero con 22 taladros redibuja la malla a 33.7 Hz, por debajo del umbral de parpadeo (50 a 90 Hz), y cada punto está encendido solo 1/30 del tiempo, así que se ve más tenue.
+- El objetivo de cada taladro es donde su eje corta la roca; el relieve ya no cuenta como error.
+- **Galvo** es el más exacto y cambia la malla por software, pero redibuja a 33.7 Hz (cifra optimista), por debajo del umbral de parpadeo.
 - **Láseres fijos** son simultáneos y brillantes, pero cada malla nueva obliga a reorientar 22 láseres.
-- **DOE** queda último: su rejilla es fija y no coincide con la malla de muestra. Solo por eso hay 24.7 mm de error (error de representación), y la potencia se reparte entre 625 puntos. Con una malla de prueba alineada con la rejilla, ese error es 0 mm: una rejilla fija solo reproduce mallas hechas a su medida.
-- Unos 7 mm del error de las tres arquitecturas vienen del relieve de la roca: el objetivo está en el plano del patrón (y = 0) y el haz cae sobre la superficie real.
-- La diferencia entre galvo y láseres fijos es pequeña (0.16 puntos). Si se le da más peso a la visibilidad que a la flexibilidad, ganan los láseres fijos.
+- **DOE** queda último: su rejilla es fija (24.7 mm de error de representación; 0 mm con una malla alineada).
+- La semilla 42 es favorable: con 200 semillas la mediana del RMSE es 6.27 mm (fijos), 25.30 mm (DOE) y 2.48 mm (galvo).
+- La ventaja del galvo depende de los pesos: dando más peso a la visibilidad ganan los láseres fijos.
 
 | Figura | Contenido |
 |---|---|
 | `G04_fig01_esquema_arquitecturas.png` | Esquema de las tres arquitecturas frente a la roca |
 | `G04_fig02_error_doe.png` | Error de representación del DOE por taladro y según el número de órdenes |
 | `G04_fig03_refresco_vs_n.png` | Frecuencia de refresco del galvo contra el número de puntos |
-| `G04_fig04_comparacion_error.png` ## Estado: versión final 1.0.0
+| `G04_fig04_comparacion_error.png` | Error 3D por taladro de las tres arquitecturas |
+| `G04_fig05_perspectiva.png` | Mancha alargada y uniformidad contra la incidencia |
+| `G04_fig06_matriz_decision.png` | Puntajes de la matriz de decisión |
 
-Cumple los criterios de aceptación de la ficha G04:
+## Estado: versión 1.0.2
 
-| Criterio | Estado |
+| Pedido del docente | Estado |
 |---|---|
-| Las tres salidas pasan `validate_contract.py file` | Sí (`out/proj_sim_fixed.json`, `proj_sim_doe.json`, `proj_sim_galvo.json`) |
-| Error de representación del DOE cuantificado con una malla de prueba | Sí: 0.000 mm con la malla alineada, 24.66 mm con la de muestra |
-| Matriz con al menos 6 criterios y pesos que suman 1 | Sí (`docs/matriz_decision.csv`) |
-| Al menos 10 fuentes verificables | Sí: 16 en `docs/fuentes.md` |
-| Salida idéntica en dos corridas con la misma semilla | Sí (`tests/test_reproducibilidad.py`) |
-| ZIP, capítulo y figuras | `validate_contract.py zip`: APROBADO; capítulo de 2185 palabras; 6 figuras de 1800 × 1000 px |
+| Estructura `src/g04_simul/` y `python -m g04_simul run` | Sí |
+| Objetivo sobre superficie y error tangencial en las tres | Sí |
+| Sin comparaciones de floats con `==` | Sí |
+| PLY ASCII y binario | Sí |
+| Cobertura | 92 % (51 pruebas) |
+| `drillproj_common/` v1.0.1 sin modificar y ZIP con `pack_zip.py` | Sí |
 
-Pendientes de cada integrante (solo ellos pueden completarlos): Marco, días 2 a 4 de la bitácora y su fila de uso de IA; Gabriel, horas de la bitácora, página de Hecht y nota al pie del datasheet; David, su fila de uso de IA.
+La línea base (error sin tolerancias) es 0 mm en láseres fijos y galvo. En el DOE es 24.7 mm porque su error de representación es propio de la rejilla.
 
-Mejoras posibles fuera del alcance: Monte Carlo para separar el sesgo de fabricación de la repetibilidad, error de la pose del dispositivo y objetivo sobre la superficie 3D.
+Bitácora completa día por día para los cuatro integrantes (`docs/bitacora.md`). Uso de IA declarado: 60 %, concentrado en el código (`docs/uso_ia.md`).
 
 ## Demostración (día 15)
 
@@ -67,24 +70,21 @@ Corre las tres arquitecturas con el mismo patrón y muestra MAE, RMSE, máximo y
 
 ## Cómo correrlo
 
-Requiere Python 3.11.
+Requiere Python 3.11 (las versiones fijadas en `requirements.txt` son para 3.11; con 3.14 las pruebas se ejecutaron con numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2 y pytest 9.2.0).
 
 ```bash
 python -m venv .venv
-.venv\Scriptsctivate            # Windows  |  source .venv/bin/activate (Linux y macOS)
+.venv\Scripts\activate            # Windows  |  source .venv/bin/activate (Linux y macOS)
 pip install -r requirements.txt
 pip install -e .                  # instala g04_simul (o: set PYTHONPATH=src)
 ```
 
-El código usa `drillproj_common` del paquete del contrato, que no viene en este repositorio. Se busca una carpeta `paquete_contrato_v1.0` en esta carpeta o en una superior; si está en otro lugar, indique la ruta en `DRILLPROJ_PKG`:
+`drillproj_common/` y `schemas/` (contrato v1.0.1, sin modificar) van incluidos en la raíz del módulo.
 
 ```bash
-set DRILLPROJ_PKG=C:uta\paquete_contrato_v1.0      # Windows  |  export DRILLPROJ_PKG=...
-```
-
-```bash
+python -m g04_simul.semillas   # barrido de 200 semillas
 python -m g04_simul all        # tres arquitecturas, malla de prueba, matriz y figuras (unos 40 s)
-pytest -q                      # 37 pruebas
+pytest -q                      # 51 pruebas
 python -m g04_simul run --arch fixed_lasers --pattern data/pattern_sample.json --face data/face_synthetic_sample.ply --pose data/device_pose_sample.json --out out/proj_sim_fixed.json --seed 42
 ```
 
@@ -95,7 +95,7 @@ Con `--arch doe` o `--arch galvo` se corren las otras dos arquitecturas, con los
 **Validación** (desde la carpeta del paquete del contrato):
 
 ```bash
-python tools/validate_contract.py zip G04_modulo_v1.0.0.zip
+python tools/validate_contract.py zip G04_modulo_v1.0.2.zip
 python tools/validate_contract.py file out/proj_sim_fixed.json
 ```
 
@@ -113,12 +113,7 @@ python tools/validate_contract.py file out/proj_sim_fixed.json
 | `out/` | — | Tres salidas, salida de la malla de prueba, `doe_error.csv`, `decision_G04.json` |
 | `docs/` | — | `capitulo_G04.md`, `bitacora.md`, `uso_ia.md`, `fuentes.md`, `matriz_decision.csv`, `seguridad_laser.md`, `anexo_despeje_pan_tilt.tex` |
 | `figures/` | — | Seis figuras de 1800 × 1000 px |
-| `tests/` | — | 37 pruebas con pytest |
-
-sv`, `decision_G04.json` |
-| `docs/` | — | `capitulo_G04.md`, `bitacora.md`, `uso_ia.md`, `fuentes.md`, `matriz_decision.csv` |
-| `figures/` | — | Cinco figuras de 1800 × 1000 px |
-| `tests/` | — | 33 pruebas con pytest |
+| `tests/` | — | 51 pruebas con pytest |
 
 ## Grupo
 

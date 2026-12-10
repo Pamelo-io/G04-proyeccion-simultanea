@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.0.2] - 2026-12-09
+
+### Cambiado
+- Bitácoras de Marco, Gabriel y David en el mismo formato día por día que la de Abraham; registro del grupo actualizado hasta la versión 1.0.2.
+- `docs/uso_ia.md`: uso estimado de IA del 60 %, concentrado en el código, con justificación y filas de los cuatro integrantes.
+- ZIP con el nombre de la ficha: `G04_modulo_v1.0.2.zip` (antes `G04_simul_v1.0.1.zip`).
+- Presentación corregida: RMSE de las tres arquitecturas en resultados, semilla de fabricación 2026 de los láseres fijos, criterio de 0.25 (exactitud), seguridad láser dentro de la matriz, pesos del grupo y figuras fig04 y fig06.
+
+## [1.0.1] - 2026-12-09
+
+### Cambiado
+- Contrato v1.0.1: objetivo sobre la superficie, error tangencial y normal, `target_definition` y `baseline_rmse_mm` en las tres arquitecturas (`comun.py`).
+- `drillproj_common/` y `schemas/` incluidos en el módulo.
+- Lectura de PLY ASCII y binario.
+- Pruebas sin `==` entre floats; 51 pruebas, 92 % de cobertura.
+- Matriz, figuras y capítulo recalculados; pesos de la matriz justificados.
+
+### Agregado
+- Barrido de 200 semillas (`semillas.py`, `out/semillas_G04.csv`).
+- `pytest-cov` en `requirements.txt`.
+- Velocidad de barrido que exige el salto del galvo (`required_speed_deg_s`).
+
 ## [1.0.0] - 2026-12-09
 
 Entrega final (día 15).

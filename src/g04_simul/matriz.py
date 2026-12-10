@@ -106,12 +106,12 @@ def scores(m: dict, params: dict) -> dict:
 
 
 JUSTIFICATION = {
-    "exactitud": "RMSE 3D frente al radio del taladro (22.5 mm): 5 - 4*min(RMSE/r,1)",
-    "flexibilidad": "cambio de malla por software; DOE por su RMSE de representación",
-    "complejidad": "parámetros a calibrar (44 / 4 / 4) y control en lazo cerrado del galvo",
-    "tiempo": "refresco frente al umbral de parpadeo de 90 Hz; fijos y DOE simultáneos",
-    "visibilidad": "potencia media por punto / 1 mW por uniformidad mín/máx",
-    "seguridad_laser": "potencia accesible ante falla simple frente a 1 mW (Clase 2)",
+    "exactitud": "peso mayor porque marcar bien es el fin del equipo. Puntaje: 5 - 4*min(RMSE 3D/r;1) con r = 22.5 mm",
+    "flexibilidad": "peso igual a los demás: la malla cambia de frente a frente. Puntaje: cambio por software; DOE por su error de representación",
+    "complejidad": "peso igual a los demás: afecta montaje y calibración. Puntaje: parámetros a calibrar (44 / 4 / 4) y lazo cerrado del galvo",
+    "tiempo": "peso igual a los demás: la malla debe verse a la vez. Puntaje: refresco frente a 90 Hz; fijos y DOE simultáneos",
+    "visibilidad": "peso igual a los demás: el operador debe ver el punto. Puntaje: potencia media por punto / 1 mW por uniformidad",
+    "seguridad_laser": "peso igual a los demás: condiciona el uso. Puntaje: potencia accesible ante falla simple frente a 1 mW",
 }
 
 

@@ -3,7 +3,7 @@
 Esta bitácora tiene dos partes:
 
 - **Parte A. Registro día por día**, ordenado según los 15 días del plan de la ficha G04.
-- **Parte B. Detalle por integrante**, con el texto que entregó cada uno (secciones 1 a 7).
+- **Parte B. Detalle por integrante**, día por día con la fecha real (secciones 1 a 4), y las etapas del grupo (secciones 5 a 9).
 
 Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, de un archivo del módulo o de un commit del repositorio. La fecha es la de esa evidencia. Varios días del plan se hicieron el mismo día real; por ejemplo, Gabriel hizo sus días 2 a 7 entre el 25-11 y el 02-12, y la integración cubrió los días 8 a 10 el 02-12. Entre el 04-12 y el 08-12 no hay actividad registrada.
 
@@ -26,7 +26,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | 2026-11-25 | David | Revisión de la ficha G04; alcance de las tres arquitecturas, unidades y roles | Sección 4 | Ninguno |
 | 2026-11-26 | Abraham | Python 3.11.9 con `.venv`; numpy 2.2.6, scipy 1.15.3, pytest 8.4.1; `leer_patron.py` (7 claves del patrón) | `src/g04_simul/leer_patron.py` | Script ejecutado desde otra carpeta; error de sintaxis en `__name__` (corregidos) |
 | 2026-11-27 | Abraham | Lectura de los 4 archivos del contrato; tabla de campos con unidad y marco; preguntas 1 a 3 | Sección 1, día 1 | El contrato no define el marco de `target_mm` |
-| s. f. | Marco | Lectura de la ficha y del paquete; instalación de dependencias | Sección 2, día 1 | Python 3.12.3 en lugar de 3.11 |
+| 2026-11-25 | Marco | Lectura de la ficha y del paquete; instalación de dependencias | Sección 2, día 1 | Python 3.12.3 en lugar de 3.11 |
 
 **Siguiente paso:** modelar los láseres fijos (A) y los ángulos de la rejilla (B), y preparar la incidencia (C).
 
@@ -37,6 +37,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | 2026-11-25 | Gabriel | Ángulos ópticos por taladro; giro de espejo = óptico / 2; H001: −0.859° y 1.145°; rango ±8.87° mecánicos | `paso2_angulos.py` (entrega de Gabriel) |
 | 2026-11-26 | David | Ecuaciones de incidencia, mancha d(z) = d0 + θ·z, alargamiento 1/cos α y uniformidad | Sección 4 |
 | 2026-11-28 | Abraham | Placa de 4 × 6 con paso de 30 mm, centrada; se quitan dos esquinas opuestas → 22 puntos simétricos con y = 0 | `plate.py` |
+| 2026-11-26 | Marco | Ecuación de la rejilla d·sin θ = m·λ; cosenos α = m·s y β = n·s con s = λ/Λ; láser de 532 nm | Sección 2, día 2 |
 
 **Siguiente paso:** pruebas de la placa y superficie de la roca.
 
@@ -46,6 +47,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 |---|---|---|---|
 | 2026-11-26 | Gabriel | Análisis del `.ply`: el punto más cercano da 31.9 mm de error medio; se elige la interpolación (1.86 mm de error de profundidad) | Sección 3, día 3 |
 | 2026-11-29 | Abraham | Pruebas de simetría respecto al origen y de número de puntos: pasan | `tests/test_plate.py` |
+| 2026-11-27 | Marco | Periodo Λ = 17.7 µm: 1.72° entre órdenes (≈ 150 mm a 5 m); órdenes −12 a 12 → 625 haces | Sección 2, día 3 |
 
 **Siguiente paso:** apuntado de los láseres y disparo del galvo con error.
 
@@ -56,6 +58,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | 2026-11-27 | Gabriel | Error de espejo σ = 0.01°, semilla 42: MAE 1.88 mm sobre un plano; con σ = 0 el error es 0 | `paso3_disparo.py` (entrega de Gabriel) |
 | 2026-11-28 | David | Módulo `optics_perspective.py`: incidencia, mancha, alargamiento y uniformidad | `perspectiva.py`, `tests/test_perspectiva.py` |
 | 2026-11-30 | Abraham | `aiming.py`: dirección objetivo − origen; tilt = asin(d_z), pan = atan2(d_x, d_y); despeje en papel; H001 a mano: pan −1.72°, tilt 2.29° (igual que la muestra); prueba de ida y vuelta con 100 objetivos | `aiming.py`, `tests/test_aiming.py`, `docs/anexo_despeje_pan_tilt.tex` |
+| 2026-11-28 | Marco | Ajuste de la rejilla fija con 4 grados de libertad (giro, escala, pan0, tilt0) | Sección 2, día 4 |
 
 **Siguiente paso:** primera salida en el formato del contrato.
 
@@ -66,7 +69,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | 2026-11-30 | Gabriel | `galvo.py` con los argumentos de la interfaz y `params_G04.json`; `proj_sim_galvo.json` APROBADO; dos corridas idénticas | `galvo.py` |
 | 2026-11-30 | David | Estructura de `matriz_decision.csv` con 6 criterios y pesos que suman 1; revisión de la norma IEC 60825-1 | `docs/matriz_decision.csv` |
 | 2026-12-01 | Abraham | `impact.py`: corte con un plano y = constante y con la superficie (media de 8 vecinos, tolerancia 0.01 mm) | `impact.py`, `tests/test_impact.py` |
-| s. f. | Marco | Órdenes de difracción 2D (α = m·s, β = n·s, s = λ/Λ) | Sección 2, días 5 a 7 |
+| 2026-11-30 | Marco | Código de las órdenes 2D, orden más cercano y ajuste (búsqueda gruesa + Nelder-Mead, semilla 42) | Sección 2, día 5 |
 
 **Entrega 1:** versión 0.1.0, las entregas individuales (ver CHANGELOG).
 
@@ -76,7 +79,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 |---|---|---|---|
 | 2026-12-01 | Gabriel | 5 pruebas del galvo y `pytest.ini`; fig03 de 1800 × 1000 px APROBADA | `tests/test_galvo.py`, `figures/G04_fig03_refresco_vs_n.png` |
 | 2026-12-02 | Abraham | `tolerances.py`: 0.05° en pan y tilt, 0.5 mm de posición, generador de fabricación con semilla 2026; prueba de reproducibilidad | `tolerances.py`, `tests/test_tolerances.py` |
-| s. f. | Marco | Ajuste de la rejilla fija a la malla (giro, escala y orientación) con semilla 42 | Sección 2 |
+| 2026-12-01 | Marco | Error de representación por taladro; tolerancias del proyector y de cada orden (0.03 mrad) | Sección 2, día 6 |
 
 ### Día 7. Salidas completas, fuentes y borradores
 
@@ -85,7 +88,7 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | 2026-12-02 | Abraham | `output.py`: láser i → taladro i, errores de fabricación e impacto sobre el `.ply`; `proj_sim_fixed.json` APROBADO (RMSE 9.05 mm); 11 pruebas | `output.py`, `out/proj_sim_fixed.json` |
 | 2026-12-02 | Gabriel | 5 fuentes verificadas en el original; con t_dwell = 1 ms, f = 45 Hz | `docs/fuentes.md` |
 | 2026-12-02 | David | Borrador del capítulo y de `fuentes.md`; plan de las figuras | Sección 4 |
-| s. f. | Marco | `proj_sim_doe.json` con M = 12: RMSE de representación 24.6 mm y RMSE 3D 26.6 mm; APROBADO | Sección 2 |
+| 2026-12-02 | Marco | `proj_sim_doe.json` con M = 12: RMSE de representación 24.6 mm y RMSE 3D 26.6 mm; APROBADO | Sección 2, día 7 |
 
 **Bloqueos del día:** Marco no entregó código; el galvo usaba un plano provisional; el capítulo de David no pasaba el validador.
 
@@ -128,9 +131,9 @@ Cómo se armó la Parte A: cada entrada sale de la bitácora de un integrante, d
 | Fecha | Integrante | Hecho | Evidencia |
 |---|---|---|---|
 | 2026-12-09 | Grupo | Versión 1.0.0 publicada (etiqueta `v1.0.0`); modo `python -m g04_simul demo` preparado | Repositorio, CHANGELOG |
-| 2026-12-10 | Grupo | Demostración de las tres arquitecturas con el mismo patrón y comparación en vivo | Pendiente: se registra después de la exposición |
-
-**Pendientes de cada integrante:** Marco, fechas de sus días y fila de uso de IA; Gabriel, horas, página de Hecht y nota al pie del datasheet; David, fila de uso de IA.
+| 2026-12-09 | Gabriel y grupo | Versión 1.0.1: contrato v1.0.1 (objetivo sobre la superficie, error tangencial y normal), PLY binario, 200 semillas, 51 pruebas | CHANGELOG, `out/semillas_G04.csv` |
+| 2026-12-09 | Grupo | Versión 1.0.2: bitácoras completas, uso de IA, ZIP con el nombre de la ficha y presentación corregida | CHANGELOG, `G04_modulo_v1.0.2.zip` |
+| 2026-12-10 | Grupo | Demostración de las tres arquitecturas con el mismo patrón y comparación en vivo | Se registra después de la exposición |
 
 ---
 
@@ -190,103 +193,110 @@ Con la semilla 2026 el RMSE dio 9.0 mm y el máximo 16.0 mm. Las 11 pruebas pasa
 ---
 
 ## 2. Marco (DOE)
-**Responsable:** Marco Antonio Miranda Luna (rol B: DOE y error de representación)
-**Horas de trabajo:** 5 horas
+### Día 1 (25-11-2026):
+Leí la ficha G04 y el paquete del contrato: los esquemas, frames.py y validate_contract.py.
+Instalé numpy, scipy, matplotlib, jsonschema, pytest y black. La ficha pide Python 3.11 y mi entorno tenía la 3.12.3; las pruebas del paquete pasaron igual, así que seguí con esa versión y lo anoté para revisarlo con el grupo.
 
----
+### Día 2 (26-11-2026):
+Estudié cómo funciona un DOE. Un solo haz atraviesa una rejilla y sale dividido en órdenes de difracción. La ecuación de la rejilla con incidencia normal es d·sin θ = m·λ.
+Para una rejilla cruzada en dos ejes, el orden (m, n) sale con cosenos directores α = m·s y β = n·s, con s = λ/Λ, y la tercera componente es γ = √(1 − α² − β²).
+Elegí un láser verde de 532 nm porque es el que más se ve y el que usan los DOE comerciales que encontré (Edmund Optics y HOLO/OR).
 
-### Día 1. Preparación
+### Día 3 (27-11-2026):
+Elegí el periodo de la rejilla. Quería que dos órdenes vecinos caigan separados más o menos como dos taladros de la malla, unos 150 mm a 5 m.
+Con Λ = 17.7 µm y 532 nm el ángulo entre órdenes da 1.72°, y tan(1.72°) × 5000 ≈ 150 mm. Lo comprobé a mano y con el código.
+Con órdenes de −12 a 12 en cada eje salen 25 × 25 = 625 haces, que cubren de sobra los 22 taladros de la muestra.
 
-  - Lectura de la ficha G04 y del paquete de contrato (esquemas, `frames.py`, `validate_contract.py`).
-  - Instalación de dependencias (numpy, scipy, matplotlib, jsonschema, pytest, black).
-- **Bloqueos:** la ficha pide Python 3.11 y el entorno usa 3.12.3. Pendiente confirmar la compatibilidad.
+### Día 4 (28-11-2026):
+Me di cuenta de que la rejilla es fija de fábrica: no se puede mover cada punto como en el galvo. Lo único que se puede ajustar en el montaje es el giro del DOE sobre su eje, un zoom afocal que cambia la escala y la dirección del proyector (pan0 y tilt0).
+Planteé el ajuste como un problema de minimizar la distancia entre cada taladro y su orden más cercano, con esos cuatro grados de libertad.
 
----
+### Día 5 (30-11-2026):
+Programé las órdenes de difracción en 2D y la búsqueda del orden más cercano para cada taladro.
+Para el ajuste hice primero una búsqueda gruesa de valores iniciales y después Nelder-Mead, con semilla 42. Probé que con giro 0 y escala 1 el orden (0, 0) sale justo hacia adelante.
 
-### Días 5 a 7. Modelo DOE
+### Día 6 (1-12-2026):
+Calculé el error de representación: la distancia entre cada taladro y el punto de su orden, sin tolerancias. Ese error es propio de la rejilla, porque la malla de muestra no está alineada con ella.
+Después sumé las tolerancias (apuntamiento y giro del proyector, error de ángulo de cada orden de 0.03 mrad según HOLO/OR) y corté cada haz con la superficie para tener el error 3D.
 
-  - Implementación de las órdenes de difracción 2D de la rejilla ($s = \lambda/\Lambda$, con $\alpha = m\,s$ y $\beta = n\,s$).
-  - Ajuste de la rejilla fija a la malla (orientación, giro y escala) con semilla 42.
-  - Cálculo del error de representación por taladro y del error 3D con la pose del dispositivo.
-  - Generación de `out/proj_sim_doe.json` con el caso nominal (M = 12).
-- **Resultados (muestra sintética, M = 12):** RMSE de representación 24.6 mm; RMSE 3D 26.6 mm.
-- **Evidencia:** `validate_contract.py file out/proj_sim_doe.json` aprobado. El error 3D recalculado coincide con el del archivo.
-- **Pendiente para el día 8:**
-  - Alinear el CSV con el JSON (en el caso nominal difieren en el cuarto decimal del RMSE).
-  - Definir si el periodo (17.7 µm) es fijo o ajustado, y citar la fuente si es fijo.
-  - Aclarar cómo se aplica el factor de zoom (0.9465) en el mapeo de órdenes y en el ángulo del primer orden.
-  - Incluir el código de esta versión en el ZIP.
+### Día 7 (2-12-2026):
+Generé out/proj_sim_doe.json con el caso nominal (M = 12) y lo pasé por validate_contract.py file: salió APROBADO. El RMSE de representación dio 24.6 mm y el RMSE 3D 26.6 mm.
+Hice la figura del error por taladro. Quedaron pendientes alinear el CSV con el JSON (diferían en el cuarto decimal), citar el periodo como supuesto de diseño y explicar el factor de zoom (0.9465).
 
-> Pendiente de Marco: registrar los días 2 a 4.
+### Día 8 (2-12-2026):
+En la integración el código del DOE se pasó a doe.py dentro del módulo común, con el mismo objetivo y la misma superficie que las otras dos arquitecturas. El RMSE quedó en 26.08 mm y la figura se renombró a G04_fig02_error_doe.png.
+
+### Día 9 (9-12-2026):
+Hice la malla de prueba: 20 taladros puestos justo sobre órdenes de la rejilla. Con esa malla el error de representación da 0.000 mm, y con la malla de muestra 24.66 mm. Eso responde la pregunta de la ficha: el DOE solo acierta cuando la malla coincide con su rejilla; con otra malla hace falta otro DOE.
 
 ---
 
 ## 3. Gabriel (galvo)
-Aporte de la arquitectura galvo a `docs/bitacora.md` del grupo, ordenado según los días del plan (ficha G04 y calendario A3). Las etapas de los días 1 a 7 del plan se ejecutaron en una sesión de trabajo intensiva el 2026-12-02; por eso todas las filas llevan esa fecha. La evidencia son los archivos del paquete (todavía no hay repositorio git).
+### Día 1 (24-11-2026):
+Leí la ficha G04 y el manual, y en el reparto de roles me tocó el galvo.
+Antes de programar aclaré qué significa simular: no es una animación, es calcular con geometría dónde cae cada rayo y cuánto se desvía. Un rayo es un origen (la posición del dispositivo, matriz T_F_D) más una dirección (pan y tilt).
+Instalé numpy, jsonschema, pytest y scipy, y corrí pytest tests/test_frames.py: pasaron las 6 pruebas.
+Tuve un problema de rutas: el paquete venía dentro de una carpeta doble y VS Code estaba abierto en Downloads, así que salía ModuleNotFoundError: drillproj_common. Lo resolví abriendo la carpeta interna del paquete.
 
-### Registro
+### Día 2 (25-11-2026):
+Hice paso2_angulos.py. Para cada taladro paso el punto objetivo al marco del dispositivo con invert_T y apply_T, y saco los ángulos ópticos con pan_tilt_from_direction.
+Por la ley de reflexión el espejo gira la mitad del ángulo óptico. Para H001 me dio espejo X = −0.859° y espejo Y = +1.145°. Lo comprobé a mano: tan(1.718°) × 5000 ≈ 150 mm, que es la x del taladro.
+El giro máximo para los 22 taladros es ±8.35° en X y ±8.87° en Y mecánicos; ese rango queda como requisito para elegir un galvo comercial.
 
-| Fecha | Día del plan | Hecho (con evidencia: archivo) | Bloqueos | Siguiente paso | Horas |
-|---|---|---|---|---|---|
-| 2026-11-24 | 1. Lectura, instalación y fuentes | Lectura de la ficha G04 y del manual; reparto de roles (galvo: Gabriel). Instalación de numpy, jsonschema, pytest y scipy; `pytest tests/test_frames.py` 6/6 pasan. Estudio de marcos F y D, del rayo como origen + dirección y del error por imprecisión angular. | Paquete con carpeta doble; VS Code abierto en `Downloads` (`ModuleNotFoundError: drillproj_common`) | Calcular los ángulos de los espejos | [completar] |
-| 2026-11-25 | 2. Núcleo: geometría | `paso2_angulos.py`: ángulos ópticos por taladro y giro de espejo = óptico / 2. H001: espejo X = −0,859°, Y = +1,145°, igual al cálculo manual. Rango necesario: ±8,35° (X) y ±8,87° (Y) mecánicos. | Ninguno | Analizar cómo choca el rayo con la roca irregular | [completar] |
-| 2026-11-26 | 3. Núcleo: superficie de la roca | Análisis del `.ply` (3000 puntos, relieve −18 a +18 mm). Punto más cercano: error medio 31,9 mm, máx. 102 mm (5000 rayos). Interpolación: error de profundidad medio 1,86 mm → 0,1 a 1 mm lateral. Se elige interpolación como método común. | Ruido de 2 mm de la muestra (`face_meta_sample.json`) | Roca plana provisional en `donde_choca()` | [completar] |
-| 2026-11-27 | 4. Núcleo: disparo con error | `paso3_disparo.py`: σ = 0,01° (supuesto), semilla 42, error duplicado en el haz. MAE 1,88 mm; RMSE 2,04 mm; máx. 4,10 mm; p95 3,75 mm. Control: σ = 0 → 0,00 mm. | Ninguno | Llevar la salida al formato del contrato | [completar] |
-| 2026-11-30 | 5. Entrega 1: salida del contrato | `galvo.py` con los argumentos de la interfaz; `configs/params_G04.json` con supuestos etiquetados y `quasi_simultaneous: true`; `out/proj_sim_galvo.json` → `validate_contract.py file`: APROBADO. Dos corridas con semilla 42: idénticas (mismo hash SHA-256). | `--face` aún no se usa (roca plana) | Pruebas automáticas y figura de refresco | [completar] |
-| 2026-12-01 | 6. Pruebas y figura | `tests/test_galvo.py`: 5 pruebas; `pytest.ini`; 11/11 pasan. fig03: `figures/G04_fig03_refresco_vs_n.png`, 1800 × 1000 px → `validate_contract.py figure`: APROBADO. | La primera versión de la fig03 no cumplía nombre ni tamaño | Buscar y verificar fuentes | [completar] |
-| 2026-12-02 | 7. Fuentes y verificación | Fuentes buscadas (Perplexity) y verificadas en los originales; corregidos autor, año, ubicación y modelos mal atribuidos. `docs/fuentes.md` con 5 fuentes. fig03 con umbrales 50–90 Hz y 500–1000 Hz: con t_dwell = 1 ms, f = 45 Hz y máx. 11 taladros sin parpadeo. Consulta al docente: bitácora en el ZIP; avance el 3/12 y exposición el 10/12. | Pendientes: página de Hecht; nota al pie ¹ del datasheet | Borrador del capítulo; entrega del avance | [completar] |
+### Día 3 (26-11-2026):
+Analicé cómo choca el rayo con la roca. El frente es una nube de 3000 puntos sueltos, separados unos 64 mm, con relieve de −18 a +18 mm.
+Comparé dos métodos con 5000 rayos al azar. Si tomo el punto medido más cercano, el error medio es 31.9 mm y el máximo 102 mm, mucho más que el error del galvo. Si interpolo la superficie y avanzo por el rayo hasta cruzarla, el error de profundidad medio es 1.86 mm, que da entre 0.1 y 1 mm de corrimiento lateral.
+Elegí la interpolación como método común. Mientras tanto dejé una roca plana en y = 0 en donde_choca().
 
-### Narración del trabajo
+### Día 4 (27-11-2026):
+Hice paso3_disparo.py. A cada espejo le sumo un error normal de σ = 0.01° (supuesto) con semilla 42; en el haz ese error se duplica.
+Disparo el rayo, lo corto con la roca y mido la distancia al taladro: MAE 1.88 mm, RMSE 2.04 mm, máximo 4.10 mm y p95 3.75 mm. Coincide con mi cálculo a mano (5000 mm × 0.02° ≈ 1.75 mm por eje).
+Como control, con σ = 0 todos los errores dan 0.00 mm.
 
-#### Día 1. Comprender el problema antes de programar
-Se leyó la ficha G04 y se repartieron los roles; el galvo quedó a cargo de Gabriel. Antes de escribir código se aclaró qué significa simular: no es una animación ni una página web, sino calcular con geometría dónde cae cada rayo y cuánto se desvía. Un rayo se representa con un origen (la posición del dispositivo, matriz `T_F_D`) y una dirección (ángulos pan y tilt). Se instalaron las dependencias y se comprobó el paquete con sus pruebas (6/6). Hubo problemas de rutas: el paquete viene dentro de una carpeta doble y VS Code estaba abierto en `Downloads`. Se resolvió abriendo la carpeta interna del paquete.
+### Día 5 (30-11-2026):
+Pasé todo a galvo.py, que lee los parámetros de configs/params_G04.json y acepta los mismos argumentos que la interfaz obligatoria.
+Escribe out/proj_sim_galvo.json con architecture "simultaneous" y, para cada taladro, objetivo, impacto, error, ángulos y tiempo de llegada (time_s = i × t_dwell). Lo validé con validate_contract.py file y salió APROBADO.
+Corrí dos veces con la semilla 42 y los archivos salieron idénticos (mismo hash SHA-256).
 
-#### Día 2. Ángulos de los espejos
-Para cada taladro se lleva el punto objetivo al marco del dispositivo (`invert_T` y `apply_T`) y se obtienen los ángulos ópticos con `pan_tilt_from_direction`. Por la ley de reflexión, el espejo gira la mitad del ángulo óptico. Se verificó a mano H001: el dispositivo está a 5000 mm del frente y tan(1,718°) × 5000 ≈ 150 mm, que es la coordenada x del taladro. El giro máximo de los espejos para los 22 taladros es ±8,87° mecánicos. Este valor queda como requisito para elegir un galvo comercial.
+### Día 6 (1-12-2026):
+Escribí tests/test_galvo.py con cinco pruebas: regla del espejo contra el cálculo a mano, caso sin error, repetibilidad, esquema del contrato y orden de visita. Agregué pytest.ini para no depender de variables de entorno. Pasan las 11 pruebas.
+Hice la fig03 con f = 1/(N · t_dwell) para 0.5, 1 y 2 ms. El validador me marcó que la figura debía ir en figures/, llamarse G04_figNN_descripcion.png y medir 1800 × 1000 px; lo corregí y salió APROBADA.
 
-#### Día 3. Cómo choca el rayo con una roca irregular
-El frente está dado como una nube de 3000 puntos sueltos, separados unos 64 mm en promedio. Se compararon dos formas de hallar el punto de impacto:
-1. Tomar el punto medido más cercano: cambia la posición del impacto. Midiendo 5000 rayos al azar, el error promedio es 31,9 mm y el máximo 102 mm. Es mucho mayor que el error del galvo, así que taparía lo que se quiere medir.
-2. Interpolar la superficie entre los puntos y avanzar por el rayo hasta cruzarla: el impacto queda sobre el rayo y solo se estima la profundidad. Quitando cada punto y estimándolo con sus vecinos, el error de profundidad es 1,86 mm en promedio, que se traduce en 0,1 a 1 mm de corrimiento lateral.
+### Día 7 (2-12-2026):
+Busqué fuentes con Perplexity y abrí cada una en el original. Corregí un autor mal atribuido, un año equivocado, una ubicación que no existía y modelos mezclados en la tabla del datasheet. Quedaron 5 fuentes en docs/fuentes.md.
+Con 22 taladros y t_dwell = 1 ms el galvo refresca a 45 Hz, por debajo del umbral de parpadeo (50 a 90 Hz, Mańkowska et al., 2021). Como máximo puede mostrar 11 taladros sin parpadeo. En seguridad, Schulmeister (2025) indica que un escáner con el espejo trabado se evalúa como haz fijo.
 
-Se eligió la interpolación como función común para las tres arquitecturas. Mientras se implementa, el código usa provisionalmente una roca plana en y = 0.
+### Día 8 (2-12-2026):
+En la integración el galvo dejó la roca plana y pasó a cortar el haz con la misma superficie que las otras arquitecturas. También se sumó el tiempo de salto entre taladros (350 µs, Cambridge Technology), y el refresco bajó de 45 a 33.7 Hz.
 
-#### Día 4. Disparo con error
-A cada espejo se le suma un error aleatorio normal (σ = 0,01°, supuesto) con semilla fija 42. El error se duplica en el haz. Se dispara el rayo real, se intersecta con la roca y se mide la distancia al taladro. Resultado: MAE 1,88 mm; coincide con la estimación manual (5000 mm × 0,02° ≈ 1,75 mm por eje). Como control, con σ = 0 todos los errores son 0,00 mm. Se esperaba más error en los bordes, pero con roca plana el aumento es apenas de 5 a 10 % y la dispersión aleatoria lo tapa. El efecto fuerte de los bordes aparecerá con el relieve.
-
-#### Día 5. Salida en el formato del contrato
-El simulador se reorganizó en `galvo.py`: lee los parámetros de `configs/params_G04.json` en vez de tenerlos escritos en el código, acepta los mismos argumentos que la interfaz obligatoria y escribe `out/proj_sim_galvo.json` con `architecture: "simultaneous"`. Para cada taladro guarda objetivo, impacto, error, ángulos y tiempo de llegada (`time_s = i × t_dwell`). El archivo pasa el validador. Dos corridas con la misma semilla producen archivos idénticos, que es uno de los criterios de aceptación.
-
-#### Día 6. Pruebas automáticas y figura de refresco
-Se escribieron cinco pruebas que comprueban la regla del espejo contra el cálculo manual, el caso sin error, la repetibilidad, el esquema del contrato y el orden temporal de visita. Se agregó `pytest.ini` para que las pruebas funcionen sin variables de entorno. La fig03 muestra f = 1/(N · t_dwell) para 0,5, 1 y 2 ms. Al pasarla por el validador se detectó que el contrato exige la carpeta `figures/`, el nombre `G04_figNN_descripcion.png` y un tamaño exacto de 1800 × 1000 px, y se corrigió.
-
-#### Día 7. Fuentes verificadas y conclusión de visibilidad
-Se buscaron fuentes con Perplexity y cada una se verificó en el original. Se corrigieron errores de la herramienta: un autor mal atribuido, un año equivocado, una ubicación inexistente ("Nota 3") y modelos mezclados en la tabla del datasheet. Con los umbrales verificados se completó la fig03. Con 22 taladros y t_dwell = 1 ms, el galvo refresca a 45 Hz, por debajo del umbral de parpadeo con luz uniforme (50–90 Hz; Mańkowska et al., 2021) y muy por debajo de la zona de phantom array (500–1000 Hz; Miller et al., 2023). Como máximo puede mostrar 11 taladros sin parpadeo con 1 ms por punto. En seguridad, el white paper de Schulmeister (2025) indica que un escáner puede clasificarse como haz estacionario, lo que cubre el caso de falla del barrido (espejo trabado). Ambos resultados se entregan a la matriz de decisión.
-
-> Pendiente de Gabriel: completar las horas de la tabla.
+### Día 9 (9-12-2026):
+Pedí aplicar el contrato v1.0.1 y el feedback del docente. El objetivo de cada taladro pasó a ser donde su eje corta la roca, así que el relieve ya no suma error. Con eso el RMSE del galvo volvió a 2.04 mm. Se agregó la velocidad de barrido que exige el salto (required_speed_deg_s) y un barrido de 200 semillas: la mediana del galvo es 2.48 mm.
 
 ---
 
 ## 4. David (perspectiva, uniformidad y matriz)
-### 2026-11-25 — Rol C (David)
-- **Actividades realizadas:** Se revisó la ficha técnica del módulo G04 y los lineamientos generales del proyecto de simulación, identificando el alcance de la proyección simultánea y casi simultánea (`fixed_lasers`, `doe` y `galvo`), las unidades en milímetros y grados, y las responsabilidades asignadas a cada rol.
-- **Estado:** Lectura inicial y planificación del trabajo completadas.
+### Día 1 (25-11-2026):
+Revisé la ficha G04 y los lineamientos del proyecto. Anoté el alcance de las tres arquitecturas (fixed_lasers, doe y galvo), que todo va en milímetros y grados, y qué le toca a cada rol. A mí me tocó la perspectiva, la uniformidad, la matriz de decisión y la integración del capítulo.
 
-### 2026-11-26 — Rol C (David)
-- **Actividades realizadas:** Se definieron las ecuaciones y criterios físicos del módulo de perspectiva y superficie para el cálculo del ángulo de incidencia respecto a la normal local, el diámetro de mancha $d(z) = d_0 + \theta \cdot z$ (en mm), el alargamiento por inclinación $1/\cos\alpha$ y la uniformidad de intensidad asociada al coseno de incidencia y a la divergencia.
-- **Estado:** Formulación matemática del Rol C establecida.
+### Día 2 (26-11-2026):
+Definí las ecuaciones de mi parte. El ángulo de incidencia α se mide entre el haz y la normal local de la roca.
+El diámetro de la mancha crece con la distancia: d(z) = d0 + θ·z. Si el haz llega inclinado, la mancha se alarga en 1/cos α. La uniformidad la tomé como cos α por el factor de divergencia, porque la misma potencia se reparte en una mancha más grande.
 
-### 2026-11-28 — Rol C (David)
-- **Actividades realizadas:** Se redactó el módulo base en Python (`optics_perspective.py`) con tipado estático, identificadores en inglés, comentarios en español y funciones limpias para evaluar incidencia, tamaño de mancha, elongación y uniformidad, respetando el uso de `drillproj_common/frames.py` sin reescribirlo.
-- **Estado:** Código base del Rol C redactado.
+### Día 3 (28-11-2026):
+Programé optics_perspective.py con funciones para la incidencia, el tamaño de la mancha, el alargamiento y la uniformidad. Usé frames.py del paquete sin reescribirlo.
+Escribí las pruebas de cada función con casos que se pueden revisar a mano, por ejemplo que con α = 0 el alargamiento es 1.
 
-### 2026-11-30 — Rol C (David)
-- **Actividades realizadas:** Se estructuró `docs/matriz_decision.csv` con las columnas requeridas y los seis criterios obligatorios (exactitud, flexibilidad, complejidad, tiempo, visibilidad y seguridad láser) con pesos normalizados a 1.0, junto con la revisión normativa de la norma IEC 60825-1 sin asumir valores sin fuente.
-- **Estado:** Matriz de decisión y base normativa preparadas.
+### Día 4 (30-11-2026):
+Armé docs/matriz_decision.csv con los seis criterios de la ficha: exactitud, flexibilidad, complejidad, tiempo, visibilidad y seguridad láser.
+Le di 0.25 a la exactitud, porque marcar bien es el fin del equipo, y 0.15 a cada uno de los otros cinco; la suma da 1. Revisé la norma IEC 60825-1 para el criterio de seguridad, sin poner valores que no tuvieran fuente.
 
-### 2026-12-02 — Rol C (David)
-- **Actividades realizadas:** Se consolidó el borrador de `docs/capitulo_G04.md` (secciones 1 a 7), se organizó `docs/fuentes.md` en formato APA 7 con fecha de consulta y se preparó la generación de las figuras `G04_fig01` y `G04_fig04` en resolución de $1800\times 1000\text{ px}$ con paleta Okabe-Ito.
-- **Pendientes:** Completar los puntajes finales en `docs/matriz_decision.csv` a partir de las salidas de `fixed_lasers`, `doe` y `galvo`, integrar las secciones y fuentes del resto del equipo, y ejecutar `validate_contract.py` y `pytest -q`.
+### Día 5 (2-12-2026):
+Hice el borrador del capítulo (secciones 1 a 7) y ordené docs/fuentes.md en APA 7 con fecha de consulta. Planifiqué las figuras en 1800 × 1000 px con la paleta Okabe-Ito.
+En la integración se agregó a mi módulo la normal local de la nube (PCA de los 8 vecinos) y evaluate_result, para aplicarlo a las tres salidas. La incidencia máxima dio unos 23° y la uniformidad mínima frente a la máxima 0.92.
+
+### Día 6 (9-12-2026):
+Los puntajes de la matriz ahora salen de la simulación, en escala de 1 a 5. Con el contrato v1.0.1 quedaron: galvo 3.75, láseres fijos 3.52 y DOE 2.15.
+Probé la sensibilidad: si paso 0.10 de peso de flexibilidad a visibilidad, los láseres fijos suben a 3.89 y el galvo baja a 3.36. El primer lugar depende de los pesos, y así lo dejé escrito en el capítulo.
 
 ---
 
@@ -319,4 +329,18 @@ Se buscaron fuentes con Perplexity y cada una se verificó en el original. Se co
 - Modo de demostración para el día 15: `python -m g04_simul demo --pattern P.json` corre las tres arquitecturas con el mismo patrón y muestra la tabla comparativa.
 - Código formateado con black (línea de 100). Despeje de pan y tilt de Abraham agregado como `docs/anexo_despeje_pan_tilt.tex`.
 - Verificación: `pytest -q` con 37 pruebas aprobadas; `validate_contract.py zip G04_modulo_v1.0.0.zip`: APROBADO.
-- Siguen pendientes de cada integrante (no se completan por ellos): Marco, días 2 a 4 y su fila de uso de IA; Gabriel, horas, página de Hecht y nota al pie del datasheet; David, su fila de uso de IA.
+
+## 8. Versión 1.0.1 (2026-12-09)
+
+- Gabriel pidió aplicar el contrato v1.0.1 y el feedback del docente a las tres arquitecturas.
+- Objetivo de cada taladro: donde su eje de diseño corta la superficie (`target_definition = "surface_intersection"`). El error se separa en tangencial y normal, y cada salida trae `baseline_rmse_mm`.
+- RMSE con semilla 42: láseres fijos 5.38 mm, DOE 25.27 mm y galvo 2.04 mm. Con 200 semillas la mediana es 6.27, 25.30 y 2.48 mm.
+- `drillproj_common/` y `schemas/` del contrato v1.0.1 van en la raíz del módulo; lectura de PLY ASCII y binario.
+- Verificación: 51 pruebas, 92 % de cobertura; `validate_contract.py` sobre salidas, figuras y ZIP: APROBADO.
+
+## 9. Versión 1.0.2 (2026-12-09)
+
+- Bitácoras de Marco, Gabriel y David con el mismo formato día por día que la de Abraham.
+- `docs/uso_ia.md` con el porcentaje de uso de IA del grupo (60 %) y su justificación.
+- ZIP con el nombre que pide la ficha: `G04_modulo_v1.0.2.zip`.
+- Presentación: resultados con el RMSE de las tres arquitecturas, semilla de fabricación de los láseres fijos (2026), criterio de 0.25 nombrado, seguridad láser dentro de la matriz y figuras fig04 y fig06.

@@ -1,8 +1,8 @@
 criterio,peso,puntaje_fixed,puntaje_doe,puntaje_galvo,justificacion
-exactitud,0.25,3.39,1.0,3.69,RMSE 3D frente al radio del taladro (22.5 mm): 5 - 4*min(RMSE/r,1)
-flexibilidad,0.15,1.0,1.0,5.0,cambio de malla por software; DOE por su RMSE de representación
-complejidad,0.15,1.0,4.64,3.64,parámetros a calibrar (44 / 4 / 4) y control en lazo cerrado del galvo
-tiempo,0.15,5.0,5.0,2.5,refresco frente al umbral de parpadeo de 90 Hz; fijos y DOE simultáneos
-visibilidad,0.15,4.67,1.02,1.12,potencia media por punto / 1 mW por uniformidad mín/máx
-seguridad_laser,0.15,5.0,1.0,5.0,potencia accesible ante falla simple frente a 1 mW (Clase 2)
-total,1.0,3.35,2.15,3.51,suma ponderada (escala 1 a 5)
+exactitud,0.25,4.04,1.0,4.64,peso mayor porque marcar bien es el fin del equipo. Puntaje: 5 - 4*min(RMSE 3D/r;1) con r = 22.5 mm
+flexibilidad,0.15,1.0,1.0,5.0,peso igual a los demás: la malla cambia de frente a frente. Puntaje: cambio por software; DOE por su error de representación
+complejidad,0.15,1.0,4.64,3.64,peso igual a los demás: afecta montaje y calibración. Puntaje: parámetros a calibrar (44 / 4 / 4) y lazo cerrado del galvo
+tiempo,0.15,5.0,5.0,2.5,peso igual a los demás: la malla debe verse a la vez. Puntaje: refresco frente a 90 Hz; fijos y DOE simultáneos
+visibilidad,0.15,4.7,1.02,1.12,peso igual a los demás: el operador debe ver el punto. Puntaje: potencia media por punto / 1 mW por uniformidad
+seguridad_laser,0.15,5.0,1.0,5.0,peso igual a los demás: condiciona el uso. Puntaje: potencia accesible ante falla simple frente a 1 mW
+total,1.0,3.52,2.15,3.75,suma ponderada (escala 1 a 5)

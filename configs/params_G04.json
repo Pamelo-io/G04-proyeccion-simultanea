@@ -8,16 +8,16 @@
       "source": "decisión de implementación (Abraham, día 6): semilla fija del generador de fabricación, separada de --seed"
     },
     "target": {
-      "value": "pattern",
-      "source": "decisión del grupo: el objetivo de cada taladro es su posición en pattern.json (y = 0), igual que projection_result_sample.json del contrato"
+      "value": "surface_intersection",
+      "source": "contrato v1.0.1: el objetivo es donde el eje de diseño corta la superficie"
     },
     "surface": {
-      "value": "ply_media_k_vecinos",
-      "source": "impact.py (Abraham, día 5): profundidad media de los k vecinos en (x, z), iterada hasta 0.01 mm. Las tres arquitecturas usan la misma función"
+      "value": "drillproj_common.surface.FaceSurface",
+      "source": "contrato v1.0.1, igual en las tres arquitecturas"
     },
     "surface_k_neighbors": {
-      "value": 8,
-      "source": "decisión de implementación (Abraham, día 5): promedia el ruido de 2 mm de face_meta_sample.json"
+      "value": 30,
+      "source": "contrato v1.0.1 (DEFAULT_K): plano local por mínimos cuadrados"
     },
     "beam_divergence_mrad": {
       "value": 1.0,
@@ -105,7 +105,7 @@
     "sigma_espejo_deg": {
       "value": 0.01,
       "source": "supuesto",
-      "note": "error angular de cada espejo (1 sigma, normal); en el rayo se duplica (Hecht, 2017). Pendiente: contrastar con la repetibilidad del datasheet"
+      "note": "error angular de cada espejo (1 sigma, normal); en el rayo se duplica (Hecht, 2017). Conservador: el datasheet (p. 2) da repetibilidad a corto plazo de 8 urad, sin incluir deriva ni linealidad"
     },
     "t_dwell_s": {
       "value": 0.001,
@@ -114,8 +114,8 @@
     },
     "t_salto_s": {
       "value": 0.00035,
-      "source": "Cambridge Technology (s. f.), respuesta a salto pequeño del 6240H (350 us), el caso más lento de la tabla",
-      "note": "tiempo de salto entre taladros; con N = 22 el refresco es f = 1/(N (t_dwell + t_salto)) = 33.7 Hz"
+      "source": "Cambridge Technology (2019), 6240H, p. 2: respuesta a salto pequeño (350 us)",
+      "note": "vale para un paso de 0.1 grados (nota 1, p. 8); los saltos de la malla son mayores, así que el refresco es optimista"
     },
     "potencia_mw": {
       "value": 1.0,
@@ -123,12 +123,12 @@
     },
     "rango_mecanico_requerido_deg": {
       "value": 8.87,
-      "source": "calculado (paso2_angulos.py, malla de muestra)",
+      "source": "calculado con la malla de muestra",
       "note": "giro mecánico máximo de los espejos para los 22 taladros; el datasheet Cambridge Technology 62xxH indica 40 grados de barrido máximo"
     },
     "superficie": {
-      "value": "ply_media_k_vecinos",
-      "source": "impact.intersect_surface, la misma función de las tres arquitecturas (antes: plano y = 0 provisional)"
+      "value": "drillproj_common.surface.FaceSurface",
+      "source": "contrato v1.0.1"
     }
   }
 }
