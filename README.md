@@ -59,6 +59,10 @@ La línea base (error sin tolerancias) es 0 mm en láseres fijos y galvo. En el 
 
 Bitácora completa día por día para los cuatro integrantes (`docs/bitacora.md`). Uso de IA declarado: 60 %, concentrado en el código (`docs/uso_ia.md`).
 
+## Material de la exposición
+
+`material_exposicion/` tiene la presentación (`G04_presentacion.pptx`) y la guía de estudio del grupo (`G04_guia_estudio.docx`). No va dentro del ZIP del módulo.
+
 ## Demostración (día 15)
 
 ```bash

@@ -194,109 +194,120 @@ Con la semilla 2026 el RMSE dio 9.0 mm y el máximo 16.0 mm. Las 11 pruebas pasa
 
 ## 2. Marco (DOE)
 ### Día 1 (25-11-2026):
-Leí la ficha G04 y el paquete del contrato: los esquemas, frames.py y validate_contract.py.
-Instalé numpy, scipy, matplotlib, jsonschema, pytest y black. La ficha pide Python 3.11 y mi entorno tenía la 3.12.3; las pruebas del paquete pasaron igual, así que seguí con esa versión y lo anoté para revisarlo con el grupo.
+Leí la ficha G04 y el paquete del contrato que trae los esquemas, frames.py y validate_contract.py para saber que tenia que entregar.
+Instalé numpy, scipy, matplotlib, jsonschema, pytest y black. La ficha pide Python 3.11 pero mi entorno tenia la 3.12.3, las pruebas del paquete pasaron igual asi que segui con esa version y lo anote para consultarlo con el grupo.
 
 ### Día 2 (26-11-2026):
-Estudié cómo funciona un DOE. Un solo haz atraviesa una rejilla y sale dividido en órdenes de difracción. La ecuación de la rejilla con incidencia normal es d·sin θ = m·λ.
-Para una rejilla cruzada en dos ejes, el orden (m, n) sale con cosenos directores α = m·s y β = n·s, con s = λ/Λ, y la tercera componente es γ = √(1 − α² − β²).
-Elegí un láser verde de 532 nm porque es el que más se ve y el que usan los DOE comerciales que encontré (Edmund Optics y HOLO/OR).
+Estudié que es un DOE, es un elemento optico difractivo que divide un solo haz en varios haces llamados ordenes de difraccion, y se rige por la ecuacion de la rejilla d·sin θ = m·λ.
+Para una rejilla cruzada en dos ejes cada orden (m, n) sale con cosenos directores α = m·s y β = n·s donde s = λ/Λ, y la tercera componente se calcula como γ = √(1 − α² − β²).
+Elegí un laser verde de 532 nm porque es el que mas se ve y es el que usan los DOE comerciales que revise de Edmund Optics y HOLO/OR.
 
 ### Día 3 (27-11-2026):
-Elegí el periodo de la rejilla. Quería que dos órdenes vecinos caigan separados más o menos como dos taladros de la malla, unos 150 mm a 5 m.
-Con Λ = 17.7 µm y 532 nm el ángulo entre órdenes da 1.72°, y tan(1.72°) × 5000 ≈ 150 mm. Lo comprobé a mano y con el código.
-Con órdenes de −12 a 12 en cada eje salen 25 × 25 = 625 haces, que cubren de sobra los 22 taladros de la muestra.
+Elegí el periodo de la rejilla buscando que dos ordenes vecinos caigan mas o menos a la misma distancia que dos taladros de la malla que es unos 150 mm a 5 m.
+Con Λ = 17.7 µm y λ = 532 nm el angulo entre ordenes da 1.72° y se comprueba con tan(1.72°) × 5000 ≈ 150 mm, lo hice a mano y luego con el codigo.
+Con ordenes de −12 a 12 en cada eje salen 25 × 25 = 625 haces que alcanzan de sobra para los 22 taladros de la muestra.
 
 ### Día 4 (28-11-2026):
-Me di cuenta de que la rejilla es fija de fábrica: no se puede mover cada punto como en el galvo. Lo único que se puede ajustar en el montaje es el giro del DOE sobre su eje, un zoom afocal que cambia la escala y la dirección del proyector (pan0 y tilt0).
-Planteé el ajuste como un problema de minimizar la distancia entre cada taladro y su orden más cercano, con esos cuatro grados de libertad.
+Me di cuenta que la rejilla es fija de fabrica, osea no se puede mover cada punto como en el galvo, lo unico que se ajusta en el montaje es el giro del DOE sobre su eje, un zoom afocal que cambia la escala y la direccion del proyector (pan0 y tilt0).
+Plantee el ajuste como un problema de minimizar la distancia entre cada taladro y su orden mas cercano usando esos cuatro grados de libertad.
 
 ### Día 5 (30-11-2026):
-Programé las órdenes de difracción en 2D y la búsqueda del orden más cercano para cada taladro.
-Para el ajuste hice primero una búsqueda gruesa de valores iniciales y después Nelder-Mead, con semilla 42. Probé que con giro 0 y escala 1 el orden (0, 0) sale justo hacia adelante.
+Programé las ordenes de difraccion en 2D y la busqueda del orden mas cercano para cada taladro.
+El ajuste se hace en dos pasos, primero una busqueda gruesa de valores iniciales y despues Nelder-Mead con semilla 42. Comprobé que con giro 0 y escala 1 el orden (0, 0) sale justo hacia adelante.
 
 ### Día 6 (1-12-2026):
-Calculé el error de representación: la distancia entre cada taladro y el punto de su orden, sin tolerancias. Ese error es propio de la rejilla, porque la malla de muestra no está alineada con ella.
-Después sumé las tolerancias (apuntamiento y giro del proyector, error de ángulo de cada orden de 0.03 mrad según HOLO/OR) y corté cada haz con la superficie para tener el error 3D.
+Calculé el error de representacion que se define como la distancia entre cada taladro y el punto de su orden sin tolerancias, este error es propio de la rejilla porque la malla de muestra no esta alineada con ella.
+Despues sume las tolerancias del apuntamiento y giro del proyector y el error de angulo de cada orden que es 0.03 mrad segun HOLO/OR, y corte cada haz con la superficie para sacar el error 3D.
 
 ### Día 7 (2-12-2026):
-Generé out/proj_sim_doe.json con el caso nominal (M = 12) y lo pasé por validate_contract.py file: salió APROBADO. El RMSE de representación dio 24.6 mm y el RMSE 3D 26.6 mm.
-Hice la figura del error por taladro. Quedaron pendientes alinear el CSV con el JSON (diferían en el cuarto decimal), citar el periodo como supuesto de diseño y explicar el factor de zoom (0.9465).
+Generé out/proj_sim_doe.json con el caso nominal M = 12 y lo pase por validate_contract.py file y salio APROBADO, el RMSE de representacion dio 24.6 mm y el RMSE 3D 26.6 mm.
+Hice la figura del error por taladro. Quedo pendiente alinear el CSV con el JSON que diferian en el cuarto decimal, citar el periodo como supuesto de diseño y explicar el factor de zoom 0.9465.
 
 ### Día 8 (2-12-2026):
-En la integración el código del DOE se pasó a doe.py dentro del módulo común, con el mismo objetivo y la misma superficie que las otras dos arquitecturas. El RMSE quedó en 26.08 mm y la figura se renombró a G04_fig02_error_doe.png.
+En la integracion mi codigo paso a doe.py dentro del modulo comun con el mismo objetivo y la misma superficie que las otras dos arquitecturas, el RMSE quedo en 26.08 mm y la figura se renombro a G04_fig02_error_doe.png.
 
 ### Día 9 (9-12-2026):
-Hice la malla de prueba: 20 taladros puestos justo sobre órdenes de la rejilla. Con esa malla el error de representación da 0.000 mm, y con la malla de muestra 24.66 mm. Eso responde la pregunta de la ficha: el DOE solo acierta cuando la malla coincide con su rejilla; con otra malla hace falta otro DOE.
+Hice la malla de prueba que son 20 taladros puestos justo encima de ordenes de la rejilla, con esa malla el error de representacion da 0.000 mm y con la malla de muestra 24.66 mm. Con esto se responde la pregunta de la ficha, el DOE solo acierta cuando la malla coincide con su rejilla y si cambia la malla hay que fabricar otro DOE.
 
 ---
 
 ## 3. Gabriel (galvo)
 ### Día 1 (24-11-2026):
-Leí la ficha G04 y el manual, y en el reparto de roles me tocó el galvo.
-Antes de programar aclaré qué significa simular: no es una animación, es calcular con geometría dónde cae cada rayo y cuánto se desvía. Un rayo es un origen (la posición del dispositivo, matriz T_F_D) más una dirección (pan y tilt).
-Instalé numpy, jsonschema, pytest y scipy, y corrí pytest tests/test_frames.py: pasaron las 6 pruebas.
-Tuve un problema de rutas: el paquete venía dentro de una carpeta doble y VS Code estaba abierto en Downloads, así que salía ModuleNotFoundError: drillproj_common. Lo resolví abriendo la carpeta interna del paquete.
+Lectura de la ficha G04 y del manual. En el reparto de roles me toco el galvo.
+Simular: calcular con geometria donde cae cada rayo y cuanto se desvia. No es una animacion.
+Rayo: un origen (posicion del dispositivo, matriz T_F_D) mas una direccion (pan y tilt).
+Instale numpy, jsonschema, pytest y scipy. pytest tests/test_frames.py: 6 de 6 pasan.
+Problema: el paquete venia en una carpeta doble y VS Code estaba abierto en Downloads, salia ModuleNotFoundError: drillproj_common. Se arreglo abriendo la carpeta interna.
 
 ### Día 2 (25-11-2026):
-Hice paso2_angulos.py. Para cada taladro paso el punto objetivo al marco del dispositivo con invert_T y apply_T, y saco los ángulos ópticos con pan_tilt_from_direction.
-Por la ley de reflexión el espejo gira la mitad del ángulo óptico. Para H001 me dio espejo X = −0.859° y espejo Y = +1.145°. Lo comprobé a mano: tan(1.718°) × 5000 ≈ 150 mm, que es la x del taladro.
-El giro máximo para los 22 taladros es ±8.35° en X y ±8.87° en Y mecánicos; ese rango queda como requisito para elegir un galvo comercial.
+paso2_angulos.py: cada taladro se pasa al marco del dispositivo con invert_T y apply_T, y los angulos opticos salen con pan_tilt_from_direction.
+Regla del espejo: el espejo gira la mitad del angulo optico (ley de reflexion).
+H001: espejo X = −0.859° y espejo Y = +1.145°. Comprobado a mano: tan(1.718°) × 5000 ≈ 150 mm, que es la x del taladro.
+Giro maximo para los 22 taladros: ±8.35° en X y ±8.87° en Y mecanicos. Ese rango es requisito para elegir el galvo.
 
 ### Día 3 (26-11-2026):
-Analicé cómo choca el rayo con la roca. El frente es una nube de 3000 puntos sueltos, separados unos 64 mm, con relieve de −18 a +18 mm.
-Comparé dos métodos con 5000 rayos al azar. Si tomo el punto medido más cercano, el error medio es 31.9 mm y el máximo 102 mm, mucho más que el error del galvo. Si interpolo la superficie y avanzo por el rayo hasta cruzarla, el error de profundidad medio es 1.86 mm, que da entre 0.1 y 1 mm de corrimiento lateral.
-Elegí la interpolación como método común. Mientras tanto dejé una roca plana en y = 0 en donde_choca().
+Frente: nube de 3000 puntos sueltos, separados unos 64 mm, con relieve de −18 a +18 mm.
+Punto mas cercano: con 5000 rayos al azar el error medio es 31.9 mm y el maximo 102 mm. Es mucho mas que el error del galvo.
+Interpolacion: el error de profundidad medio es 1.86 mm, eso da 0.1 a 1 mm de corrimiento lateral.
+Elegi la interpolacion como metodo comun. Mientras tanto donde_choca() usa una roca plana en y = 0.
 
 ### Día 4 (27-11-2026):
-Hice paso3_disparo.py. A cada espejo le sumo un error normal de σ = 0.01° (supuesto) con semilla 42; en el haz ese error se duplica.
-Disparo el rayo, lo corto con la roca y mido la distancia al taladro: MAE 1.88 mm, RMSE 2.04 mm, máximo 4.10 mm y p95 3.75 mm. Coincide con mi cálculo a mano (5000 mm × 0.02° ≈ 1.75 mm por eje).
-Como control, con σ = 0 todos los errores dan 0.00 mm.
+paso3_disparo.py: a cada espejo le sumo un error normal de σ = 0.01° (supuesto) con semilla 42. En el haz el error se duplica.
+Resultado: MAE 1.88 mm, RMSE 2.04 mm, maximo 4.10 mm, p95 3.75 mm.
+A mano: 5000 mm × 0.02° ≈ 1.75 mm por eje, coincide.
+Control: con σ = 0 todos los errores dan 0.00 mm.
 
 ### Día 5 (30-11-2026):
-Pasé todo a galvo.py, que lee los parámetros de configs/params_G04.json y acepta los mismos argumentos que la interfaz obligatoria.
-Escribe out/proj_sim_galvo.json con architecture "simultaneous" y, para cada taladro, objetivo, impacto, error, ángulos y tiempo de llegada (time_s = i × t_dwell). Lo validé con validate_contract.py file y salió APROBADO.
-Corrí dos veces con la semilla 42 y los archivos salieron idénticos (mismo hash SHA-256).
+galvo.py: lee los parametros de configs/params_G04.json y acepta los mismos argumentos que la interfaz obligatoria.
+Salida: out/proj_sim_galvo.json con architecture "simultaneous" y por cada taladro objetivo, impacto, error, angulos y tiempo de llegada (time_s = i × t_dwell).
+validate_contract.py file: APROBADO. Dos corridas con semilla 42: archivos identicos (mismo hash SHA-256).
 
 ### Día 6 (1-12-2026):
-Escribí tests/test_galvo.py con cinco pruebas: regla del espejo contra el cálculo a mano, caso sin error, repetibilidad, esquema del contrato y orden de visita. Agregué pytest.ini para no depender de variables de entorno. Pasan las 11 pruebas.
-Hice la fig03 con f = 1/(N · t_dwell) para 0.5, 1 y 2 ms. El validador me marcó que la figura debía ir en figures/, llamarse G04_figNN_descripcion.png y medir 1800 × 1000 px; lo corregí y salió APROBADA.
+tests/test_galvo.py: 5 pruebas (regla del espejo, caso sin error, repetibilidad, esquema del contrato y orden de visita). Agregue pytest.ini. Pasan 11 de 11.
+fig03: f = 1/(N · t_dwell) para 0.5, 1 y 2 ms. El validador pedia carpeta figures/, nombre G04_figNN_descripcion.png y 1800 × 1000 px. Corregido: APROBADA.
 
 ### Día 7 (2-12-2026):
-Busqué fuentes con Perplexity y abrí cada una en el original. Corregí un autor mal atribuido, un año equivocado, una ubicación que no existía y modelos mezclados en la tabla del datasheet. Quedaron 5 fuentes en docs/fuentes.md.
-Con 22 taladros y t_dwell = 1 ms el galvo refresca a 45 Hz, por debajo del umbral de parpadeo (50 a 90 Hz, Mańkowska et al., 2021). Como máximo puede mostrar 11 taladros sin parpadeo. En seguridad, Schulmeister (2025) indica que un escáner con el espejo trabado se evalúa como haz fijo.
+Fuentes: buscadas con Perplexity y abiertas una por una. Corregi un autor, un año, una ubicacion que no existia y modelos mezclados del datasheet. Quedaron 5 en docs/fuentes.md.
+Visibilidad: con 22 taladros y t_dwell = 1 ms el galvo refresca a 45 Hz, menos que el umbral de parpadeo (50 a 90 Hz, Mańkowska et al., 2021). Maximo 11 taladros sin parpadeo.
+Seguridad: Schulmeister (2025), si el espejo se traba el escaner se evalua como haz fijo.
 
 ### Día 8 (2-12-2026):
-En la integración el galvo dejó la roca plana y pasó a cortar el haz con la misma superficie que las otras arquitecturas. También se sumó el tiempo de salto entre taladros (350 µs, Cambridge Technology), y el refresco bajó de 45 a 33.7 Hz.
+Integracion: el galvo deja la roca plana y corta el haz con la misma superficie que las otras dos.
+Tiempo de salto entre taladros: 350 µs (Cambridge Technology). Refresco: de 45 a 33.7 Hz.
 
 ### Día 9 (9-12-2026):
-Pedí aplicar el contrato v1.0.1 y el feedback del docente. El objetivo de cada taladro pasó a ser donde su eje corta la roca, así que el relieve ya no suma error. Con eso el RMSE del galvo volvió a 2.04 mm. Se agregó la velocidad de barrido que exige el salto (required_speed_deg_s) y un barrido de 200 semillas: la mediana del galvo es 2.48 mm.
+Pedi aplicar el contrato v1.0.1 y el feedback del docente. Objetivo: donde el eje del taladro corta la roca, asi el relieve ya no suma error.
+RMSE del galvo: 2.04 mm. Barrido de 200 semillas: mediana 2.48 mm. Se agrego la velocidad de barrido que exige el salto (required_speed_deg_s).
 
 ---
 
 ## 4. David (perspectiva, uniformidad y matriz)
 ### Día 1 (25-11-2026):
-Revisé la ficha G04 y los lineamientos del proyecto. Anoté el alcance de las tres arquitecturas (fixed_lasers, doe y galvo), que todo va en milímetros y grados, y qué le toca a cada rol. A mí me tocó la perspectiva, la uniformidad, la matriz de decisión y la integración del capítulo.
+Revisé la ficha G04 y los lineamientos del proyecto. Son tres arquitecturas: fixed_lasers, doe y galvo. Todo se trabaja en mm y grados.
+Mi parte: perspectiva, uniformidad, matriz de decisión e integración del capítulo.
 
 ### Día 2 (26-11-2026):
-Definí las ecuaciones de mi parte. El ángulo de incidencia α se mide entre el haz y la normal local de la roca.
-El diámetro de la mancha crece con la distancia: d(z) = d0 + θ·z. Si el haz llega inclinado, la mancha se alarga en 1/cos α. La uniformidad la tomé como cos α por el factor de divergencia, porque la misma potencia se reparte en una mancha más grande.
+Ángulo de incidencia α: es el ángulo entre el haz y la normal local de la roca. Se mide en grados.
+Diámetro de mancha: crece con la distancia, d(z) = d0 + θ·z. Se mide en mm.
+Alargamiento: si el haz llega inclinado la mancha se estira 1/cos α.
+Uniformidad: cos α por el factor de divergencia. La misma potencia se reparte en una mancha más grande.
 
 ### Día 3 (28-11-2026):
-Programé optics_perspective.py con funciones para la incidencia, el tamaño de la mancha, el alargamiento y la uniformidad. Usé frames.py del paquete sin reescribirlo.
-Escribí las pruebas de cada función con casos que se pueden revisar a mano, por ejemplo que con α = 0 el alargamiento es 1.
+Programé optics_perspective.py con funciones para incidencia, mancha, alargamiento y uniformidad. Usé frames.py del paquete sin cambiarlo.
+Pruebas: casos que se revisan a mano. Con α = 0 el alargamiento es 1.
 
 ### Día 4 (30-11-2026):
 Armé docs/matriz_decision.csv con los seis criterios de la ficha: exactitud, flexibilidad, complejidad, tiempo, visibilidad y seguridad láser.
-Le di 0.25 a la exactitud, porque marcar bien es el fin del equipo, y 0.15 a cada uno de los otros cinco; la suma da 1. Revisé la norma IEC 60825-1 para el criterio de seguridad, sin poner valores que no tuvieran fuente.
+Pesos: exactitud 0.25 porque marcar bien es el fin del equipo. Los otros cinco 0.15. Suma 1.
+Seguridad: revisé la norma IEC 60825-1. No puse valores sin fuente.
 
 ### Día 5 (2-12-2026):
-Hice el borrador del capítulo (secciones 1 a 7) y ordené docs/fuentes.md en APA 7 con fecha de consulta. Planifiqué las figuras en 1800 × 1000 px con la paleta Okabe-Ito.
-En la integración se agregó a mi módulo la normal local de la nube (PCA de los 8 vecinos) y evaluate_result, para aplicarlo a las tres salidas. La incidencia máxima dio unos 23° y la uniformidad mínima frente a la máxima 0.92.
+Borrador del capítulo (secciones 1 a 7) y docs/fuentes.md en APA 7 con fecha de consulta. Figuras en 1800 × 1000 px con paleta Okabe-Ito.
+Integración: se agregó la normal local de la nube (PCA de 8 vecinos) y evaluate_result para las tres salidas. Incidencia máxima: unos 23°. Uniformidad mín/máx: 0.92.
 
 ### Día 6 (9-12-2026):
-Los puntajes de la matriz ahora salen de la simulación, en escala de 1 a 5. Con el contrato v1.0.1 quedaron: galvo 3.75, láseres fijos 3.52 y DOE 2.15.
-Probé la sensibilidad: si paso 0.10 de peso de flexibilidad a visibilidad, los láseres fijos suben a 3.89 y el galvo baja a 3.36. El primer lugar depende de los pesos, y así lo dejé escrito en el capítulo.
+Matriz calculada con la simulación, escala 1 a 5: galvo 3.75, láseres fijos 3.52, DOE 2.15.
+Sensibilidad: si paso 0.10 de peso de flexibilidad a visibilidad, los láseres fijos suben a 3.89 y el galvo baja a 3.36. El primer lugar depende de los pesos.
 
 ---
 
